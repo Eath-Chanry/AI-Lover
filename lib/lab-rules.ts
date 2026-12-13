@@ -126,7 +126,7 @@ function retrySection(code: string): string {
   return after(code, /shouldRetry/);
 }
 
-const BLANKET_SERVER_TRUE = /server\w*['"]?(?:\([^)]*\))?\s*(?:->|=>|:)\s*(?:return\s+)?true\b/i;
+const BLANKET_SERVER_TRUE = /server\w{0,40}['"]?(?:\([^)]*\))?\s*(?:->|=>|:)\s*(?:return\s+)?true\b/i;
 
 function retryRulesOk(code: string): boolean {
   const sec = retrySection(code);
@@ -328,13 +328,13 @@ export const LAB_RULES: Record<string, CheckRules[]> = {
         fail: "Put \"AppMind\", \"Learn mobile + AI\" and a \"Get started\" Button inside one VStack, in that order.",
       },
       android: {
-        all: [/Column\s*\(/, /\w*Button\s*\(/],
+        all: [/Column\s*\(/, /\w{0,40}Button\s*\(/],
         test: (c) => inOrder(c, /"AppMind"/, /Learn mobile/i, /Get started/i),
         pass: "Found a Column with the title, subtitle and button in order.",
         fail: "Put \"AppMind\", \"Learn mobile + AI\" and a \"Get started\" Button inside one Column, in that order.",
       },
       flutter: {
-        all: [/Column\s*\(/, /\w*Button\s*\(/],
+        all: [/Column\s*\(/, /\w{0,40}Button\s*\(/],
         test: (c) => inOrder(c, /['"]AppMind['"]/, /Learn mobile/i, /Get started/i),
         pass: "Found a Column with the title, subtitle and button in order.",
         fail: "Put 'AppMind', 'Learn mobile + AI' and a 'Get started' button in one Column's children, in that order.",
@@ -555,12 +555,12 @@ export const LAB_RULES: Record<string, CheckRules[]> = {
         fail: "Show Image(systemName: \"checkmark\") when lesson.done is true.",
       },
       android: {
-        all: [/\.done\b/, /Icons\.\w+\.(?:Check\w*|Done\w*|TaskAlt)|✓|✔/],
+        all: [/\.done\b/, /Icons\.\w+\.(?:Check\w{0,40}|Done\w{0,40}|TaskAlt)|✓|✔/],
         pass: "Rows show a check icon when the lesson is done.",
         fail: "Show Icon(Icons.Default.Check, …) when it.done is true.",
       },
       flutter: {
-        all: [/(?<!this)\.done\b/, /Icons\.(?:check\w*|done\w*|task_alt)|✓|✔/],
+        all: [/(?<!this)\.done\b/, /Icons\.(?:check\w{0,40}|done\w{0,40}|task_alt)|✓|✔/],
         pass: "Rows show a check icon when the lesson is done.",
         fail: "Add trailing: lesson.done ? const Icon(Icons.check) : null to the ListTile.",
       },
@@ -605,7 +605,7 @@ export const LAB_RULES: Record<string, CheckRules[]> = {
         fail: "Wrap the list in a NavigationStack, make rows NavigationLinks to LessonDetailView(lesson:), and add a \"Start\" button there.",
       },
       android: {
-        all: [/\bnav\w*\.navigate\s*\(/, /arguments|toRoute/, /"Start"/],
+        all: [/\bnav\w{0,40}\.navigate\s*\(/, /arguments|toRoute/, /"Start"/],
         pass: "Rows navigate to the detail route, which reads the id. Back works through NavHost. Try it on a device to be sure.",
         fail: "Make each row clickable { nav.navigate(\"lesson/${it.id}\") } and read the id in the detail route to show a \"Start\" Button.",
       },
@@ -975,17 +975,17 @@ export const LAB_RULES: Record<string, CheckRules[]> = {
         fail: "Add two buttons, \"Allow\" and \"Not now\", with the same size and style.",
       },
       android: {
-        test: (c) => sameButtons(c, /\b(\w*Button)\s*\(/),
+        test: (c) => sameButtons(c, /\b(\w{0,40}Button)\s*\(/),
         pass: "\"Allow\" and \"Not now\" use the same kind of button.",
         fail: "Add \"Allow\" and \"Not now\" as the same kind of button (for example two TextButtons).",
       },
       flutter: {
-        test: (c) => sameButtons(c, /\b(\w*Button)(?:\.\w+)?\s*\(/),
+        test: (c) => sameButtons(c, /\b(\w{0,40}Button)(?:\.\w+)?\s*\(/),
         pass: "\"Allow\" and \"Not now\" use the same kind of button (or the same width).",
         fail: "Add 'Allow' and 'Not now' as the same kind of button, or give both the same width with Expanded.",
       },
       rn: {
-        test: (c) => sameButtons(c, /<(Button|Pressable|Touchable\w*)\b/),
+        test: (c) => sameButtons(c, /<(Button|Pressable|Touchable\w{0,40})\b/),
         pass: "\"Allow\" and \"Not now\" use the same kind of button.",
         fail: "Add \"Allow\" and \"Not now\" as the same kind of button, like two <Button>s.",
       },

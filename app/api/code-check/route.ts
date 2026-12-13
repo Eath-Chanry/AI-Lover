@@ -14,7 +14,7 @@ import { getLesson } from "@/lib/curriculum";
 import { challengeById } from "@/lib/daily-challenge";
 import { LAB_RULES } from "@/lib/lab-rules";
 import { PLATFORMS, type Platform } from "@/lib/profile";
-import { limitAi, tooLarge } from "@/lib/rate-limit";
+import { limitAi, readJson, tooLarge } from "@/lib/rate-limit";
 
 type Body = {
   lessonId?: string;
@@ -42,7 +42,9 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
   let body: Body;
   try {
-    body = (await req.json()) as Body;
+    const parsed = await readJson(req, 300_000);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("bad body");
+    body = parsed as Body;
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }

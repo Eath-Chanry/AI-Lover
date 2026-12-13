@@ -132,11 +132,11 @@ export function FlashcardsView({ lessonId }: { lessonId: string | null }) {
           </button>
           <p aria-live="polite" className="sr-only">{flipped ? `Answer: ${card.back}` : ""}</p>
           <div className="grid grid-cols-2 gap-3">
-            <Button size="lg" variant="secondary" onPress={() => answer(false)} isDisabled={!flipped}>
+            <Button size="lg" variant="secondary" className="w-full" onPress={() => answer(false)} isDisabled={!flipped}>
               <X className="size-4" aria-hidden />
               Not yet
             </Button>
-            <Button size="lg" onPress={() => answer(true)} isDisabled={!flipped}>
+            <Button size="lg" className="w-full" onPress={() => answer(true)} isDisabled={!flipped}>
               <Check className="size-4" aria-hidden />
               I knew it
             </Button>

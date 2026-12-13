@@ -4,7 +4,8 @@
 export type Goal = "job" | "app" | "upskill" | "school";
 export type Platform = "ios" | "android" | "flutter" | "rn";
 export type AiLevel = "new" | "some" | "built";
-export type Hours = 2 | 5 | 10 | 20;
+/** Hours a week: onboarding offers 2, 5, 10 or 20; My plan's slider allows any whole number 2–20. */
+export type Hours = number;
 
 export type Profile = {
   goal: Goal;

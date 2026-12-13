@@ -2045,7 +2045,7 @@ const retryRules: DailyChallenge = {
     },
     {
       all: {
-        test: (c) => count(fnBody(c, "waitBeforeRetry\\w*"), /\battempt\b/) >= 2,
+        test: (c) => count(fnBody(c, "waitBeforeRetry\\w{0,40}"), /\battempt\b/) >= 2,
         pass: "The wait grows with the attempt number.",
         fail: "Use attempt to work out the wait, so each try waits longer (for example by doubling).",
       },
