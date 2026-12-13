@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: never commit real keys (copy .env.example to .env.local instead)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Server data created at runtime (community posts, leaderboard, groups)
+data/
+
+# Local tools and editor files
+.claude/
+AGENTS.md
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+.DS_Store
+.vercel

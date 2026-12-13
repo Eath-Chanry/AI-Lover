@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* Dark mode follows the learner's Comfort setting (data-theme on <html>), not the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* AppMind brand (from the design canvas): NH blue accent, yellow warning, green success, on soft gray. */
+:root,
+[data-theme="light"] {
+  --accent: #005eb8;
+  --accent-hover: #1a74ce;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(0, 94, 184, 0.12);
+  --accent-soft-hover: rgba(0, 94, 184, 0.18);
+  --accent-soft-foreground: #004b96;
+
+  --success: #00b140;
+  --success-soft: rgba(0, 177, 64, 0.13);
+  --success-soft-hover: rgba(0, 177, 64, 0.2);
+  --success-soft-foreground: #00853a;
+
+  --warning: #ffb81c;
+  --warning-soft: rgba(255, 184, 28, 0.15);
+  --warning-soft-hover: rgba(255, 184, 28, 0.22);
+  --warning-soft-foreground: #9a6b00;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+
+  /* Code editor (dark in both themes, like the design's code lab) */
+  --code-bg: #18181b;
+  --code-fg: #e4e4e7;
+  --code-muted: #71717a;
+}
+
+/* Soft gray page in light mode only; dark mode keeps HeroUI's dark background. */
+:root:not([data-theme="dark"]) {
+  --background: #f5f5f5;
+}
+
+[data-theme="dark"] {
+  --accent: #005eb8;
+  --accent-hover: #2e86e0;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(0, 94, 184, 0.22);
+  --accent-soft-hover: rgba(0, 94, 184, 0.3);
+  --accent-soft-foreground: #6fb0f0;
+  --success: #00b140;
+  --success-soft-foreground: #3ad672;
+  --warning: #ffb81c;
+  --warning-soft-foreground: #ffcd5c;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Text size from Comfort settings: everything sized in rem scales with it. */
+html { font-size: 16px; }
+html[data-text="sm"] { font-size: 15px; }
+html[data-text="lg"] { font-size: 18px; }
+
+html {
+  font-family: var(--font-inter), "Inter", var(--font-khmer), "Noto Sans Khmer", "Khmer Sangam MN", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Khmer script needs a little more line height to read well. */
+html[lang="km"] body { line-height: 1.6; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+code, pre, kbd, .font-mono {
+  font-family: var(--font-mono), "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
