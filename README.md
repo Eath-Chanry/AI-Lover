@@ -64,7 +64,21 @@ Your key stays on the server. It is never sent to the browser, and `.env.local` 
 
 ## Deploying
 
-The app runs anywhere Next.js runs (`npm run build` then `npm start`, or a host such as Vercel). Before you put it on the public internet, read [SECURITY.md](SECURITY.md): set a spending limit on your Anthropic account and keep the AI rate limits on.
+The app runs anywhere Next.js runs (`npm run build` then `npm start`). The easiest free option is **Vercel**:
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. Choose **Add New → Project**, pick this repository, and press **Deploy**. No settings are needed.
+3. You get a public link like `https://your-project.vercel.app`. Every push to `main` updates it.
+
+**Safest setup for a demo:** don't add `ANTHROPIC_API_KEY`. Every AI feature then runs in demo mode with sample answers, so nobody can use up your Claude credit.
+
+**To use real AI answers**, add `ANTHROPIC_API_KEY` under **Settings → Environment Variables** in Vercel and redeploy. First:
+
+- Set a monthly spending limit on your Anthropic account.
+- Set `AI_GLOBAL_LIMIT_PER_DAY` to what you can afford (for example `200`).
+- Read [SECURITY.md](SECURITY.md).
+
+On Vercel, community posts are saved in temporary storage and can disappear when the server restarts. That's fine for a demo; use a database for real use.
 
 ## Project layout
 

@@ -114,7 +114,11 @@ type Data = {
   groups: StoredGroup[];
 };
 
-const DIR = path.join(process.cwd(), "data");
+// Where community data is saved. Serverless hosts (like Vercel) only allow writing to /tmp,
+// which is wiped from time to time: fine for a demo; use a database for real use (see README).
+const DIR =
+  process.env.COMMUNITY_DATA_DIR ||
+  (process.env.VERCEL ? path.join("/tmp", "appmind-data") : path.join(process.cwd(), "data"));
 const FILE = path.join(DIR, "community.json");
 
 export function isCategory(v: unknown): v is Category {
