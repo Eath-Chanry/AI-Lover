@@ -1,9 +1,9 @@
-# Dependencies and build output
-node_modules/
-.next/
-out/
-build/
-coverage/
+# Dependencies and build output (top-level folders only: app/(app)/build is real code)
+/node_modules/
+/.next/
+/out/
+/build/
+/coverage/
 *.tsbuildinfo
 next-env.d.ts
 
