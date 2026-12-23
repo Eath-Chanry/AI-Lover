@@ -1,0 +1,27 @@
+export type Engine = 'onDevice' | 'cloud';
+export type TaskKind = 'readText' | 'translate' | 'chat' | 'write';
+
+export type AIRequest = {
+  kind: TaskKind;
+  isOnline: boolean;
+  containsPrivateData: boolean;
+  userAllowsCloud: boolean;
+};
+
+// Tasks that work better with a big cloud model.
+const CLOUD_TASKS: TaskKind[] = ['chat', 'write'];
+
+export function chooseEngine(request: AIRequest): Engine {
+  const { kind, isOnline, containsPrivateData, userAllowsCloud } = request;
+
+  // Safety first: these two can never reach the cloud.
+  if (!isOnline || containsPrivateData) {
+    return 'onDevice';
+  }
+
+  if (userAllowsCloud && CLOUD_TASKS.includes(kind)) {
+    return 'cloud';
+  }
+
+  return 'onDevice';
+}

@@ -1,0 +1,59 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+// Pretend stream: one word every 200 ms.
+Stream<String> fakeStream() async* {
+  for (final word in 'Streaming makes your AI app feel fast and friendly to use'.split(' ')) {
+    await Future.delayed(const Duration(milliseconds: 200));
+    yield '$word ';
+  }
+}
+
+class StreamScreen extends StatefulWidget {
+  const StreamScreen({super.key});
+  @override
+  State<StreamScreen> createState() => _StreamScreenState();
+}
+
+class _StreamScreenState extends State<StreamScreen> {
+  String _reply = '';
+  StreamSubscription<String>? _sub;
+
+  bool get _streaming => _sub != null;
+
+  void _start() {
+    setState(() => _reply = '');
+    _sub = fakeStream().listen(
+      (piece) => setState(() => _reply += piece),
+      onDone: () => setState(() => _sub = null),
+    );
+  }
+
+  void _stop() {
+    setState(() {
+      _sub?.cancel();
+      _sub = null;
+      _reply = ' (stopped)';
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(_reply),
+        FilledButton(
+          onPressed: _streaming ? _stop : _start,
+          child: Text(_streaming ? 'Stop' : 'Ask'),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,62 @@
+// data/lessons.ts
+export const lessons = [
+  { id: '1', title: 'Your first screen', minutes: 15, done: true },
+  { id: '2', title: 'State and input', minutes: 20, done: false },
+  { id: '3', title: 'Lists and navigation', minutes: 20, done: false },
+];
+
+// app/_layout.tsx
+import { Stack } from 'expo-router';
+
+export default function Layout() {
+  return (
+    <Stack>
+      <Stack.Screen name="index" options={{ title: 'Lessons' }} />
+      <Stack.Screen name="lesson/[id]" options={{ title: 'Lesson' }} />
+    </Stack>
+  );
+}
+
+// app/index.tsx
+import { useRouter } from 'expo-router';
+import { FlatList, Text, TouchableOpacity } from 'react-native';
+import { lessons } from '../data/lessons';
+
+export default function LessonList() {
+  const router = useRouter();
+
+  return (
+    <FlatList
+      data={lessons}
+      keyExtractor={(l) => l.id}
+      renderItem={({ item }) => (
+        <TouchableOpacity
+          style={{ flexDirection: 'row', justifyContent: 'space-between', padding: 16 }}
+          onPress={() => router.replace(`/lesson/${item.id}`)}
+        >
+          <Text style={{ fontSize: 16 }}>{item.title}</Text>
+          <Text>{item.minutes} min</Text>
+          <Text>{item.done}</Text>
+        </TouchableOpacity>
+      )}
+    />
+  );
+}
+
+// app/lesson/[id].tsx
+import { useLocalSearchParams } from 'expo-router';
+import { Button, Text, View } from 'react-native';
+import { lessons } from '../../data/lessons';
+
+export default function LessonScreen() {
+  const { id } = useLocalSearchParams();
+  const lesson = lessons.find((l) => l.id === id);
+
+  return (
+    <View style={{ padding: 20, gap: 10 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold' }}>{lesson?.title}</Text>
+      <Text>{lesson?.minutes} min</Text>
+      <Button title="Start" onPress={() => {}} />
+    </View>
+  );
+}

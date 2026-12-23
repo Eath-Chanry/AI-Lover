@@ -1,0 +1,25 @@
+enum class Engine { ON_DEVICE, CLOUD }
+enum class TaskKind { READ_TEXT, TRANSLATE, CHAT, WRITE }
+
+data class AIRequest(
+    val kind: TaskKind,
+    val isOnline: Boolean,
+    val containsPrivateData: Boolean,
+    val userAllowsCloud: Boolean,
+)
+
+fun chooseEngine(request: AIRequest): Engine {
+    // no internet
+    if (!request.isOnline) {
+        return Engine.ON_DEVICE
+    }
+    // private data stays on the phone
+    if (request.containsPrivateData) {
+        return Engine.ON_DEVICE
+    }
+    // chat and write
+    if (request.kind == TaskKind.CHAT || request.kind == TaskKind.WRITE && request.userAllowsCloud) {
+        return Engine.CLOUD
+    }
+    return Engine.ON_DEVICE
+}

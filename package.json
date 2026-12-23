@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "research:grader": "tsx research/grader/run.ts"
   },
   "dependencies": {
     "@heroui/react": "^3.2.9",
@@ -22,6 +24,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   },
   "description": "AppMind Academy: learn mobile development (iOS, Android, Flutter, React Native) for the AI era, with an AI tutor, agent studio and AI feature lab.",

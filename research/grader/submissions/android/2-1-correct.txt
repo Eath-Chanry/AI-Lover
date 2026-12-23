@@ -1,0 +1,55 @@
+// Pretend server call: waits 1 second, fails sometimes.
+suspend fun askAI(prompt: String): String {
+    delay(1000)
+    if (Random.nextBoolean()) throw IOException("timeout")
+    return "Here is an answer to: $prompt"
+}
+
+sealed interface AskState {
+    data object Idle : AskState
+    data object Loading : AskState
+    data class Answer(val text: String) : AskState
+    data object Failed : AskState
+}
+
+@Composable
+fun AskScreen() {
+    var question by rememberSaveable { mutableStateOf("") }
+    var state by remember { mutableStateOf<AskState>(AskState.Idle) }
+    val scope = rememberCoroutineScope()
+
+    fun submit() {
+        state = AskState.Loading
+        scope.launch {
+            state = try {
+                AskState.Answer(askAI(question.trim()))
+            } catch (e: IOException) {
+                AskState.Failed
+            }
+        }
+    }
+
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = question,
+            onValueChange = { question = it },
+            label = { Text("Your question") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Button(
+            onClick = { submit() },
+            enabled = question.isNotBlank() && state != AskState.Loading,
+        ) {
+            Text("Ask")
+        }
+        when (val current = state) {
+            AskState.Idle -> Unit
+            AskState.Loading -> CircularProgressIndicator()
+            is AskState.Answer -> Text(current.text)
+            AskState.Failed -> Text(
+                "Something went wrong. Please try again.",
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+    }
+}

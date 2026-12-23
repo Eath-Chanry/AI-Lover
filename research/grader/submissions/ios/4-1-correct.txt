@@ -1,0 +1,38 @@
+# Spec: Fridge Chef (AI feature)
+
+## Goal (one sentence)
+Let home cooks type the ingredients they have and get one simple recipe they can make tonight.
+
+## User story
+As a busy parent, I want to turn leftovers into a dinner idea, so that I waste less food and don't have to go shopping.
+
+## Screens
+1. Home: a text box "What's in your fridge?", a "Find a recipe" button and a character counter (max 300)
+2. Result: recipe title, ingredient list, steps, and the buttons "Copy", "Try again" and "Report"
+3. Settings: a switch "Use AI" that shows the current consent choice
+
+## Data and AI
+- On-device: redact() removes phone numbers and email addresses from the text
+- Cloud (through OUR server at /api/recipe): writes the recipe and returns JSON with title, ingredients and steps
+- Sent to the server: only the ingredient text after redact(). Our server passes that same text to our AI provider. No name, location, photos or device id is sent.
+
+## Rules (must follow)
+- Tech: Swift + SwiftUI, iOS 17 or newer
+- No API keys in the app. Never. The key stays on our server.
+- Show the consent sheet before the first cloud request. If the user picks "Not now", send nothing.
+- Show loading, success and error states.
+- Always show "Check for allergies before you cook" under the recipe.
+
+## Done when
+- [ ] Typing "eggs, rice, onion" and tapping "Find a recipe" opens the Result screen with a title and at least 3 steps
+- [ ] The button is grey and can't be tapped when the text box is empty
+- [ ] In airplane mode, tapping the button shows "Something went wrong. Please try again." and the text is still in the box
+- [ ] On a fresh install, the consent sheet appears on the first tap and does not appear on the second tap
+- [ ] Tapping "Copy" and pasting into Notes shows the full recipe
+- [ ] Tests for parsing and redaction pass (Cmd+U in Xcode)
+
+## Out of scope (don't build yet)
+- Accounts and sign-in
+- Saving favourite recipes
+- Photos of the fridge
+- iPad layout

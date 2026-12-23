@@ -1,0 +1,24 @@
+import SwiftUI
+
+struct WelcomeView: View {
+    var body: some View {
+        VStack(alignment: .center, spacing: 12) {
+            Text("AppMind")
+                .font(.system(size: 34))
+                .bold()
+            Text("Learn mobile + AI")
+                .font(.headline)
+                .foregroundColor(.secondary)
+            Button("Get started") {
+                print("Get started tapped")
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    WelcomeView()
+}

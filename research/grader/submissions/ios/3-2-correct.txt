@@ -1,0 +1,58 @@
+import SwiftUI
+
+struct AskWithConsent: View {
+    // "unknown", "allowed" or "declined" — saved in UserDefaults
+    @AppStorage("aiConsent") private var consent = "unknown"
+    @State private var showSheet = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Button("Ask AI") {
+                switch consent {
+                case "allowed": sendRequest()
+                case "declined": break
+                default: showSheet = true
+                }
+            }
+            .buttonStyle(.borderedProminent)
+
+            if consent == "declined" {
+                Text("AI is off. Turn it on in Settings.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .sheet(isPresented: $showSheet) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Use AI to answer?").font(.title2.bold())
+                Text("We send the text you type. It goes to our server and our AI provider. It is never used to train AI.")
+
+                HStack(spacing: 12) {
+                    choiceButton("Not now") { consent = "declined" }
+                    choiceButton("Allow") {
+                        consent = "allowed"
+                        sendRequest()
+                    }
+                }
+            }
+            .padding()
+            .presentationDetents([.medium])
+        }
+    }
+
+    // Same style for both answers so neither one is pushed on the user.
+    private func choiceButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            showSheet = false
+        } label: {
+            Text(title).frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+    }
+
+    private func sendRequest() {
+        print("Sending the question to our server…")
+    }
+}

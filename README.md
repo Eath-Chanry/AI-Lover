@@ -4,6 +4,8 @@
 
 Learn mobile development for the AI era. AppMind teaches iOS (Swift), Android (Kotlin), Flutter (Dart) and React Native (TypeScript) the way teams build now: tell AI agents what to build, review every change, and test the AI features you ship.
 
+**Short on time?** Open [About the project](https://ailover-eta.vercel.app/about): a 5-minute tour with a sample learner, the learning ideas behind the app, and an experiment on how accurate its code grader is.
+
 Built with **Next.js 16**, **React 19**, **HeroUI v3** (Tailwind CSS v4) and **lucide-react** icons. AI features use **Claude** (Anthropic API) and also work without a key in demo mode.
 
 ## Quick start
@@ -37,6 +39,8 @@ Your key stays on the server. It is never sent to the browser, and `.env.local` 
 |---|---|
 | `npm run dev` | Start the app for development at http://localhost:3000 |
 | `npm run typecheck` | Check the TypeScript code for errors |
+| `npm test` | Run the tests |
+| `npm run research:grader` | Repeat the code grader experiment |
 | `npm run build` | Build the app for production |
 | `npm start` | Run the production build |
 
@@ -45,10 +49,11 @@ Your key stays on the server. It is never sent to the browser, and `.env.local` 
 | Page | Path | What it does |
 |---|---|---|
 | Landing page | `/` | "What app would you love to build?" box, learning paths, how it works |
+| About the project | `/about` | Tour, learning ideas, experiment results, limits |
 | Onboarding | `/onboarding` | 4 quick steps (goal, platform, AI level, weekly time) and an optional skill check |
 | Home | `/dashboard` | Next lesson, today's plan, streak, XP, minutes learned, skill levels, AI coach |
 | My plan | `/plan` | Week-by-week roadmap, pace, re-plan, finish date, certificate progress |
-| Lessons | `/lessons`, `/lessons/[id]` | 12 lessons: reading, dark code editor, AI code checks, phone preview, quiz |
+| Lessons | `/lessons`, `/lessons/[id]` | 12 lessons, open without a plan: a short summary with key words in English and Khmer, reading, code editor, code checks, phone preview, quiz |
 | Flashcards and daily challenge | `/flashcards`, `/challenge` | Spaced repetition from finished lessons; a 10-minute task each day |
 | Build with AI | `/build` | Agent studio: write a spec, review each AI change as a diff, explain it, accept it |
 | Test AI features | `/ai-lab` | Test a prompt with cases, versions, speed, cost, safety checks and a ship gate |
@@ -57,6 +62,19 @@ Your key stays on the server. It is never sent to the browser, and `.env.local` 
 | Community | `/community` | Posts, replies, weekly challenge, opt-in XP leaderboard, study groups |
 | Comfort settings | `/settings` | How AI explains, text size, English / ខ្មែរ Khmer, read aloud, reminder, dark mode |
 | AI tutor | "Ask AI for help" on every page | Hint / Explain / Full code modes, screenshots, saved notes, read aloud |
+
+## Research: can simple rules grade code?
+
+Without an AI key, the app checks code labs with hand-written text patterns. An experiment on 96 code submissions (400 checklist items) measured how good they are:
+
+- They judged **81.3%** of items correctly. Always answering "done" would score 80.5%.
+- They missed **41%** of real mistakes (32 of 78).
+
+So simple rules are a weak grader, and the app now tells learners that. AI agents wrote the submissions and labels, and people have not checked them yet. The method, data and limits are in [research/grader](research/grader).
+
+## How it was made
+
+The author set the goals and design direction. An AI coding agent (Claude Code) wrote most of the code, the lesson text and the test submissions.
 
 ## Where data is saved
 
@@ -102,8 +120,12 @@ lib/
   xp.ts, activity.ts       XP and minutes learned
   settings.ts, i18n.ts     Comfort settings and English/Khmer text
   community-store.ts       Community data on the server
+  lab-rules.ts             The free code grader's rules
+  sample.ts                The sample learner
+research/grader/           The grader experiment: data, script, results
+tests/                     Automated tests (also run on every push)
 ```
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run `npm run typecheck` before opening a pull request, and never commit API keys or `.env.local`.
+Issues and pull requests are welcome. Please run `npm run typecheck` and `npm test` before opening a pull request, and never commit API keys or `.env.local`.

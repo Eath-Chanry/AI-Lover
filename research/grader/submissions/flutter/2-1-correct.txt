@@ -1,0 +1,90 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+// Pretend server call: waits 1 second, fails sometimes.
+Future<String> askAI(String prompt) async {
+  await Future.delayed(const Duration(seconds: 1));
+  if (Random().nextBool()) throw Exception('timeout');
+  return 'Here is an answer to: $prompt';
+}
+
+class AskScreen extends StatefulWidget {
+  const AskScreen({super.key});
+  @override
+  State<AskScreen> createState() => _AskScreenState();
+}
+
+class _AskScreenState extends State<AskScreen> {
+  final _question = TextEditingController();
+  String? _answer;
+  String? _problem;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _question.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _question.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    setState(() {
+      _busy = true;
+      _answer = null;
+      _problem = null;
+    });
+
+    String? answer;
+    String? problem;
+    try {
+      answer = await askAI(_question.text.trim());
+    } catch (e) {
+      debugPrint('askAI failed: $e');
+      problem = 'Something went wrong. Please try again.';
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _answer = answer;
+      _problem = problem;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasQuestion = _question.text.trim().isNotEmpty;
+
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _question,
+            decoration: const InputDecoration(labelText: 'Your question'),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: hasQuestion && !_busy ? _submit : null,
+            child: const Text('Ask'),
+          ),
+          const SizedBox(height: 16),
+          if (_busy) const Center(child: CircularProgressIndicator()),
+          if (_answer != null) Text(_answer!),
+          if (_problem != null)
+            Text(
+              _problem!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+        ],
+      ),
+    );
+  }
+}

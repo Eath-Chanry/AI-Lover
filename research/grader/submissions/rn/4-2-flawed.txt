@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "PhotoTutor",
+    "slug": "my-ai-app",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "com.sreyneangdev.phototutor",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app requires camera access."
+      }
+    },
+    "android": {
+      "package": "com.sreyneangdev.phototutor",
+      "versionCode": 100,
+      "permissions": ["CAMERA"]
+    }
+  }
+}

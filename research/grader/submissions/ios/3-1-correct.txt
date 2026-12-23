@@ -1,0 +1,24 @@
+enum Engine { case onDevice, cloud }
+enum TaskKind { case readText, translate, chat, write }
+
+struct AIRequest {
+    let kind: TaskKind
+    let isOnline: Bool
+    let containsPrivateData: Bool
+    let userAllowsCloud: Bool
+}
+
+func chooseEngine(_ request: AIRequest) -> Engine {
+    // Nothing leaves the phone unless we have a connection and the text is safe to share.
+    guard request.isOnline else { return .onDevice }
+    guard !request.containsPrivateData else { return .onDevice }
+
+    switch request.kind {
+    case .chat, .write:
+        if request.userAllowsCloud { return .cloud }
+    case .readText, .translate:
+        break
+    }
+
+    return .onDevice
+}

@@ -1,0 +1,39 @@
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+// Ran in Android Studio: 5 tests passed, 0 failed.
+class ParseTasksTest {
+    @Test
+    fun parsesGoodJson() {
+        val list = parseTasks("""{"tasks":[{"title":"Read lesson","minutes":15}]}""")
+        assertEquals(1, list?.tasks?.size)
+        assertEquals(15, list?.tasks?.first()?.minutes)
+    }
+
+    @Test
+    fun `text that is not json gives null`() {
+        assertNull(parseTasks("Sure! Here are your tasks: {"))
+    }
+
+    @Test
+    fun `no tasks in the list gives null`() {
+        assertNull(parseTasks("""{"tasks":[]}"""))
+    }
+
+    @Test
+    fun `a task with 0 minutes gives null`() {
+        val json = """{"tasks":[{"title":"Read lesson","minutes":0}]}"""
+        assertNull(parseTasks(json))
+    }
+
+    @Test
+    fun `unknown fields are skipped and the task is still read`() {
+        val json = """{"tasks":[{"title":"Write notes","minutes":10,"note":"hi"}],"model":"demo"}"""
+        val list = parseTasks(json)
+        assertNotNull(list)
+        assertEquals("Write notes", list?.tasks?.first()?.title)
+        assertEquals(10, list?.tasks?.first()?.minutes)
+    }
+}

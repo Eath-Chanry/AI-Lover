@@ -1,0 +1,74 @@
+// data/lessons.ts
+export type Lesson = { id: string; title: string; minutes: number; done: boolean };
+
+export const lessons: Lesson[] = [
+  { id: '1', title: 'Your first screen', minutes: 15, done: true },
+  { id: '2', title: 'State and input', minutes: 20, done: false },
+  { id: '3', title: 'Lists and navigation', minutes: 20, done: false },
+];
+
+// app/_layout.tsx
+import { Stack } from 'expo-router';
+
+export default function RootLayout() {
+  return <Stack />;
+}
+
+// app/index.tsx
+import { Link } from 'expo-router';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { lessons, type Lesson } from '../data/lessons';
+
+function LessonRow({ lesson }: { lesson: Lesson }) {
+  return (
+    <Link href={`/lesson/${lesson.id}`} asChild>
+      <Pressable style={styles.row} accessibilityRole="button">
+        <View style={styles.info}>
+          <Text style={styles.name}>{lesson.title}</Text>
+          <Text style={styles.time}>{lesson.minutes} min</Text>
+        </View>
+        {lesson.done && <Text accessibilityLabel="Done">✓</Text>}
+      </Pressable>
+    </Link>
+  );
+}
+
+export default function LessonList() {
+  return (
+    <FlatList
+      data={lessons}
+      keyExtractor={(lesson) => lesson.id}
+      renderItem={({ item }) => <LessonRow lesson={item} />}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', padding: 16 },
+  info: { flex: 1, gap: 4 },
+  name: { fontSize: 17, fontWeight: '600' },
+  time: { color: '#666' },
+});
+
+// app/lesson/[id].tsx
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { Button, Text, View } from 'react-native';
+import { lessons } from '../../data/lessons';
+
+export default function LessonDetail() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const lesson = lessons.find((l) => l.id === id);
+
+  if (!lesson) {
+    return <Text>We could not find this lesson.</Text>;
+  }
+
+  return (
+    <View style={{ flex: 1, padding: 24, gap: 12 }}>
+      <Stack.Screen options={{ title: 'Lesson' }} />
+      <Text style={{ fontSize: 28, fontWeight: 'bold' }}>{lesson.title}</Text>
+      <Text>{lesson.minutes} min</Text>
+      <Button title="Start" onPress={() => console.log('start', lesson.id)} />
+    </View>
+  );
+}

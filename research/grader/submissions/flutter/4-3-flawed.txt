@@ -1,0 +1,26 @@
+# StudyPal
+
+This is my capstone project, a mobile app that I made with Flutter and AI.
+
+## Demo
+- Video (60 seconds): docs/demo.mp4
+- ![Home](docs/home.png)
+- ![Quiz](docs/quiz.png)
+
+## The AI feature
+- What it does: makes 5 quiz questions from your notes
+- Runs: cloud (through my server)
+- Data sent: the text of the note you pick, after redaction. Your name, email and other notes are never sent.
+- Safety: consent screen before the first request, redaction of emails and phone numbers, report button on each question
+
+## Built with
+- Flutter (Dart), Android and iOS
+- http, shared_preferences, flutter_markdown
+
+## How I tested it
+- Unit tests: 9 tests for parsing and redaction (run with flutter test), all pass
+- Eval set: I tried it with some of my own notes and most of the questions looked good
+
+## What I learned / what's next
+- Checking the AI output before showing it is important
+- Next: save old quizzes and show progress

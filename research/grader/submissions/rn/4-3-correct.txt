@@ -1,0 +1,29 @@
+# MenuMate
+
+MenuMate helps travellers in Cambodia understand a Khmer menu: take a photo and get each dish explained in simple English.
+
+## Demo
+- 60-second screen recording: [docs/demo.mp4](docs/demo.mp4)
+
+| Scan a menu | Read the dishes | Consent sheet |
+| --- | --- | --- |
+| ![Camera screen with a menu](docs/scan.png) | ![List of dishes in English](docs/dishes.png) | ![Consent sheet](docs/consent.png) |
+
+## The AI feature
+- What it does: finds the dish names on the menu and writes one short sentence about each dish.
+- Runs: both. The text is read from the photo on the phone. The explanations are written in the cloud, through my own server.
+- Data sent: only the menu text, after phone numbers and emails are removed. The photo, your name and your location never leave the phone.
+- Safety: a consent screen before the first cloud request, redaction on the phone, and a "Report" button under every answer. The API key is only on the server.
+
+## Built with
+- React Native with Expo + TypeScript, Android and iOS
+- expo-router, expo-camera, @react-native-async-storage/async-storage, zod
+
+## How I tested it
+- Unit tests: 18 tests for parsing, redaction and retry rules, all passing (run with `npx jest`)
+- Eval set: 25 real menu photos, 22 explained correctly, pass rate 88%
+- The 3 failures were all handwritten menus.
+
+## What I learned / what's next
+- Reading the text on the phone first made the app faster and more private.
+- Next: support handwritten menus and work fully offline.

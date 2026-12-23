@@ -1,0 +1,33 @@
+import SwiftUI
+
+struct PromptBox: View {
+    @State private var text = ""
+    @State private var lastSent = ""
+    private let limit = 200
+
+    private var canSend: Bool {
+        !text.isEmpty && text.count <= limit
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            TextField("Ask the AI…", text: $text, axis: .vertical)
+                .textFieldStyle(.roundedBorder)
+
+            Text("\(text.count) / \(limit)")
+                .foregroundColor(text.count > limit ? .red : .gray)
+
+            Button("Send") {
+                text = ""
+                lastSent = text
+            }
+            .buttonStyle(.bordered)
+            .disabled(!canSend)
+
+            if lastSent != "" {
+                Text("You sent: \(lastSent)")
+            }
+        }
+        .padding()
+    }
+}

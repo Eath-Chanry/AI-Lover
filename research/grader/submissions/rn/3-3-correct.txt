@@ -1,0 +1,46 @@
+import { parseTasks } from './parseTasks';
+
+describe('parseTasks', () => {
+  test('parses good JSON', () => {
+    const list = parseTasks('{"tasks":[{"title":"Read lesson","minutes":15}]}');
+    expect(list?.tasks).toHaveLength(1);
+    expect(list?.tasks[0].minutes).toBe(15);
+  });
+
+  test('returns null when the JSON is broken', () => {
+    expect(parseTasks('{"tasks": [')).toBeNull();
+  });
+
+  test('returns null when there are no tasks', () => {
+    expect(parseTasks('{"tasks":[]}')).toBeNull();
+  });
+
+  test('returns null when a task takes 0 minutes', () => {
+    const json = JSON.stringify({ tasks: [{ title: 'Read lesson', minutes: 0 }] });
+    expect(parseTasks(json)).toBeNull();
+  });
+
+  test('still parses when there are fields we do not know', () => {
+    const json = JSON.stringify({
+      tasks: [{ title: 'Write notes', minutes: 10, note: 'hi' }],
+    });
+    const list = parseTasks(json);
+    expect(list).not.toBeNull();
+    expect(list?.tasks[0].title).toBe('Write notes');
+    expect(list?.tasks[0].minutes).toBe(10);
+  });
+});
+
+/*
+Output of npx jest on my laptop:
+
+PASS  ./parseTasks.test.ts
+  parseTasks
+    ✓ parses good JSON (2 ms)
+    ✓ returns null when the JSON is broken
+    ✓ returns null when there are no tasks
+    ✓ returns null when a task takes 0 minutes (1 ms)
+    ✓ still parses when there are fields we do not know
+
+Tests:       5 passed, 5 total
+*/

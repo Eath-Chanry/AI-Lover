@@ -1,0 +1,59 @@
+import SwiftUI
+
+// Pretend stream: one word every 0.2 s.
+func fakeStream() -> AsyncStream<String> {
+    AsyncStream { continuation in
+        let task = Task {
+            for word in "Streaming makes your AI app feel fast and friendly to use".split(separator: " ") {
+                try? await Task.sleep(for: .milliseconds(200))
+                if Task.isCancelled { break }
+                continuation.yield(word + " ")
+            }
+            continuation.finish()
+        }
+        continuation.onTermination = { _ in task.cancel() }
+    }
+}
+
+struct StreamView: View {
+    @State private var reply = ""
+    @State private var streamTask: Task<Void, Never>?
+
+    var isStreaming: Bool { streamTask != nil }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(reply)
+            if isStreaming {
+                Button("Stop", role: .destructive, action: stop)
+            } else {
+                Button("Ask", action: start)
+            }
+        }
+        .buttonStyle(.bordered)
+        .padding()
+        .onDisappear {
+            streamTask?.cancel()
+            streamTask = nil
+        }
+    }
+
+    func start() {
+        reply = ""
+        streamTask = Task {
+            for await piece in fakeStream() {
+                reply += piece
+            }
+            // a cancelled task was already cleaned up by whoever cancelled it
+            guard !Task.isCancelled else { return }
+            streamTask = nil
+        }
+    }
+
+    func stop() {
+        guard let running = streamTask else { return }
+        running.cancel()
+        streamTask = nil
+        reply = reply.trimmingCharacters(in: .whitespaces) + " (stopped)"
+    }
+}

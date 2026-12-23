@@ -1,0 +1,57 @@
+import SwiftUI
+
+// Pretend server call: waits 1 second, fails sometimes.
+func askAI(_ prompt: String) async throws -> String {
+    try await Task.sleep(for: .seconds(1))
+    if Bool.random() { throw URLError(.timedOut) }
+    return "Here is an answer to: \(prompt)"
+}
+
+struct AskView: View {
+    @State private var question = ""
+    @State private var reply = ""
+    @State private var errorText = ""
+    @State private var isLoading = false
+
+    private var hasQuestion: Bool {
+        !question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            TextField("Your question", text: $question)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Ask") {
+                Task { await ask() }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isLoading || !hasQuestion)
+
+            if isLoading {
+                ProgressView("Thinking…")
+            } else if !errorText.isEmpty {
+                Text(errorText)
+                    .foregroundStyle(.red)
+            } else if !reply.isEmpty {
+                Text(reply)
+                    .textSelection(.enabled)
+            }
+        }
+        .padding()
+    }
+
+    func ask() async {
+        isLoading = true
+        defer { isLoading = false }
+
+        reply = ""
+        errorText = ""
+
+        do {
+            reply = try await askAI(question)
+        } catch {
+            errorText = "Something went wrong. Please try again."
+        }
+    }
+}

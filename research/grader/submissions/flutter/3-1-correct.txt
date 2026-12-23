@@ -1,0 +1,29 @@
+enum Engine { onDevice, cloud }
+enum TaskKind { readText, translate, chat, write }
+
+class AIRequest {
+  const AIRequest({
+    required this.kind,
+    required this.isOnline,
+    required this.containsPrivateData,
+    required this.userAllowsCloud,
+  });
+  final TaskKind kind;
+  final bool isOnline;
+  final bool containsPrivateData;
+  final bool userAllowsCloud;
+}
+
+const _cloudTasks = {TaskKind.chat, TaskKind.write};
+
+Engine chooseEngine(AIRequest request) {
+  if (!request.isOnline || request.containsPrivateData) {
+    return Engine.onDevice;
+  }
+
+  if (request.userAllowsCloud && _cloudTasks.contains(request.kind)) {
+    return Engine.cloud;
+  }
+
+  return Engine.onDevice;
+}

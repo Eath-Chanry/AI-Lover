@@ -1,0 +1,32 @@
+export type AIError =
+  | { kind: 'timedOut' }
+  | { kind: 'server'; status: number }
+  | { kind: 'badOutput' };
+
+export function friendlyMessage(error: AIError): string {
+  switch (error.kind) {
+    case 'timedOut':
+      return 'The answer took too long. Please try again.';
+    case 'server':
+      if (error.status === 429) {
+        return 'The AI is very busy. Please try again in a minute.';
+      } else if (error.status >= 500 && error.status < 600) {
+        return 'The AI is not working right now. Please try again later.';
+      } else {
+        return 'Sorry, we could not send your question.';
+      }
+    case 'badOutput':
+      return 'Invalid JSON: failed to parse the model response.';
+  }
+}
+
+export function shouldRetry(error: AIError): boolean {
+  switch (error.kind) {
+    case 'timedOut':
+      return true;
+    case 'server':
+      return error.status === 429 || (error.status > 500 && error.status < 600);
+    case 'badOutput':
+      return false;
+  }
+}

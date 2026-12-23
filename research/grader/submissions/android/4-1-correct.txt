@@ -1,0 +1,37 @@
+# Spec: Memo to To-dos (AI feature)
+
+## Goal (one sentence)
+Let users turn a typed or dictated memo into a short to-do list they can tick off.
+
+## User story
+As a busy parent, I want to dump my thoughts into one memo, so that I get a clear list of things to do without sorting it myself.
+
+## Screens
+1. Memo screen: a big text box, a character counter (max 1,000) and a "Make my list" button
+2. Consent sheet: shown once, before the first cloud request, with "Allow" and "Not now"
+3. List screen: up to 10 to-dos with checkboxes, plus "Edit", "Try again" and "Report" buttons
+
+## Data and AI
+- On-device: dictation (Android speech recognizer in offline mode) and redact(), which replaces phone numbers and email addresses with [hidden]
+- Cloud (through OUR server at /api/todos): turns the memo text into a JSON list of to-dos
+- Sent to the server: only the memo text after redact(), and the app language (for example "en"). Our server passes the same text to our AI provider.
+- Never sent: audio, contacts, location, name or account details
+
+## Rules (must follow)
+- Tech: Kotlin + Jetpack Compose, Android 8 (API 26) or newer
+- No API keys in the app. Never. The key lives on our server only.
+- Ask for consent before the first cloud request. If the user says "Not now", they can still write a list by hand.
+- Show loading, success and error states.
+- The memo must never be deleted when a request fails.
+
+## Done when
+- [ ] Typing "buy milk, call the school" and tapping "Make my list" shows 2 to-dos
+- [ ] With airplane mode on, tapping the button shows "You're offline. Your memo is saved." and the memo is still in the box
+- [ ] The consent sheet appears on the first tap only, and not after closing and reopening the app
+- [ ] With an empty memo the "Make my list" button is grey and can't be tapped
+- [ ] Tests for parsing and redaction pass (./gradlew test)
+
+## Out of scope (don't build yet)
+- Reminders and notifications
+- Sharing lists with other people
+- Accounts and sync between phones

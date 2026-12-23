@@ -1,0 +1,27 @@
+# Kind Diary
+
+This is my final project for the mobile and AI course. I made it with React Native and Expo in four weeks.
+
+## Demo
+Screen recording (60 seconds): ./media/kind-diary-demo.mp4
+
+![Writing a diary entry](./media/write.png)
+![The AI question under the entry](./media/question.png)
+
+## The AI feature
+- What it does: reads today's diary entry and asks one kind question to help you think more
+- Runs: cloud (through my server)
+- Data sent: only the text of today's entry, after names and phone numbers are removed. Older entries and photos are never sent.
+- Safety: consent screen before the first request, redaction, report button
+
+## Built with
+- React Native with Expo + TypeScript, Android and iOS
+- expo-router
+- async-storage
+
+## How I tested it
+- I used the app every day for a week on my own phone and I also asked two friends to try it. The questions were good most of the time and nobody had a crash.
+
+## What I learned / what's next
+- Streaming makes the app feel much faster
+- Next I want to add a weekly summary

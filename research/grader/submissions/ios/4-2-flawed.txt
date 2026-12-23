@@ -1,0 +1,13 @@
+<!-- Info.plist: iOS shows these messages when your app asks for access -->
+<key>NSCameraUsageDescription</key>
+<string>This app requires camera access to function properly.</string>
+
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>For the restaurant map we plan to add in a later version.</string>
+
+<!--
+  In Xcode > your target > General:
+  Bundle Identifier: com.sreyneang.mealsnap
+  Version: 1.0.0
+  Build: 1
+-->

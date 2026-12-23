@@ -1,0 +1,49 @@
+import SwiftUI
+
+struct AskWithConsent: View {
+    // "unknown", "allowed" or "declined" — saved in UserDefaults
+    @AppStorage("aiConsent") private var consent = "unknown"
+    @State private var showSheet = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Button("Ask AI") {
+                if consent == "unknown" {
+                    showSheet = true
+                } else if consent == "allowed" {
+                    print("sending request")
+                }
+            }
+            if consent == "declined" {
+                Text("AI is off. Turn it on in Settings.")
+                    .foregroundColor(.secondary)
+            }
+        }
+        .sheet(isPresented: $showSheet) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Use AI to answer?").font(.title2.bold())
+                Text("To answer you, we send the text you type to our server and our AI provider.")
+                Text("You can change this any time in Settings.")
+
+                Button {
+                    consent = "allowed"
+                    showSheet = false
+                } label: {
+                    Text("Allow")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                }
+                .buttonStyle(.borderedProminent)
+
+                Button("Not now") {
+                    consent = "declined"
+                    showSheet = false
+                }
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+            }
+            .padding()
+            .presentationDetents([.medium])
+        }
+    }
+}

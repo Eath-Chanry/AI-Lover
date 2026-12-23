@@ -1,0 +1,38 @@
+# Spec: Recipe helper (AI feature)
+
+## Goal (one sentence)
+Let home cooks type the ingredients they have and get one simple recipe they can cook tonight.
+
+## User story
+As a busy student, I want to type what is in my fridge, so that I can cook something without going shopping.
+
+## Screens
+1. Home: a text box "What do you have?", a counter "0 / 300", and a "Find a recipe" button.
+2. Consent sheet: shown once, with "Allow" and "Not now".
+3. Result: recipe title, ingredient list, numbered steps, and "Copy" / "Report" buttons.
+
+## Data and AI
+- On-device: redact() removes phone numbers and email addresses from the typed text.
+- Cloud (through OUR server at /api/recipe): our server asks the AI provider for one recipe and returns it as JSON.
+- Sent to the server: only the ingredient text (max 300 characters), after redact(). No name, no location, no photos, no device id.
+
+## Rules (must follow)
+- Tech: Flutter (Dart), Android and iOS
+- No API keys in the app. Never. The key lives only on our server.
+- Ask for consent before the first cloud request. If the user picks "Not now", send nothing and show "AI is off. Turn it on in Settings."
+- Show loading, success and error states.
+- Always show "Check for allergies before you cook" above the steps.
+
+## Done when
+- [ ] With an empty text box, "Find a recipe" is greyed out and can't be tapped
+- [ ] Typing "eggs, rice, onion" and tapping the button shows a spinner, then a title, ingredients and numbered steps
+- [ ] In airplane mode, tapping the button shows "Something went wrong. Please try again." and the ingredients stay in the box
+- [ ] The consent sheet appears on the first request and not on the second, even after restarting the app
+- [ ] Tapping "Copy" and pasting into another app gives the full recipe
+- [ ] Tests for parsing and redaction pass (flutter test)
+
+## Out of scope (don't build yet)
+- Saving favourite recipes
+- Photos of the fridge
+- Accounts and login
+- Languages other than English

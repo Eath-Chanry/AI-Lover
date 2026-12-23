@@ -1,0 +1,87 @@
+// flutter pub add shared_preferences
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<String> loadConsent() async =>
+    (await SharedPreferences.getInstance()).getString('aiConsent') ?? 'unknown';
+
+Future<void> saveConsent(String value) async =>
+    (await SharedPreferences.getInstance()).setString('aiConsent', value);
+
+class ConsentSheet extends StatelessWidget {
+  const ConsentSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final buttonStyle = OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48));
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Use AI to answer?', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            const Text(
+              'We send the text you type. '
+              'It goes to our server and our AI provider. '
+              "It isn't used to train AI.",
+            ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    style: buttonStyle,
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Not now'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton(
+                    style: buttonStyle,
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('Allow'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> onAskPressed(BuildContext context) async {
+  var consent = await loadConsent();
+  if (!context.mounted) return;
+
+  if (consent == 'unknown') {
+    final allowed = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (_) => const ConsentSheet(),
+    );
+    consent = allowed == true ? 'allowed' : 'declined';
+    await saveConsent(consent);
+    if (!context.mounted) return;
+  }
+
+  if (consent == 'allowed') {
+    await sendQuestion(context);
+  } else {
+    showNote(context, 'AI is off. Turn it on in Settings.');
+  }
+}
+
+// Stand-in for the real request to our server.
+Future<void> sendQuestion(BuildContext context) async {
+  showNote(context, 'Asking the AI…');
+}
+
+void showNote(BuildContext context, String message) {
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+}

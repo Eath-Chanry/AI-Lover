@@ -1,0 +1,62 @@
+// npx expo install @react-native-async-storage/async-storage
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useState } from 'react';
+import { Button, Modal, Text, TouchableOpacity, View } from 'react-native';
+
+type Consent = 'unknown' | 'allowed' | 'declined';
+
+export function AskWithConsent() {
+  const [consent, setConsent] = useState<Consent>('unknown');
+  const [loaded, setLoaded] = useState(false);
+  const [showSheet, setShowSheet] = useState(false);
+  const [result, setResult] = useState('');
+
+  useEffect(() => {
+    AsyncStorage.getItem('aiConsent').then((v) => {
+      if (v) setConsent(v as Consent);
+      setLoaded(true);
+    });
+  }, []);
+
+  async function save(value: Consent) {
+    setConsent(value);
+    setShowSheet(false);
+    await AsyncStorage.setItem('aiConsent', value);
+  }
+
+  return (
+    <View style={{ padding: 16, gap: 12 }}>
+      <Button
+        title="Ask AI"
+        disabled={!loaded}
+        onPress={() => {
+          if (consent === 'unknown') setShowSheet(true);
+          if (consent === 'allowed') setResult('AI answer goes here');
+        }}
+      />
+      {consent === 'declined' ? <Text>AI is off. Turn it on in Settings.</Text> : null}
+      <Text>{result}</Text>
+      <Modal visible={showSheet} animationType="slide" transparent>
+        <View style={{ marginTop: 'auto', padding: 24, backgroundColor: 'white', gap: 12 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold' }}>Use AI to answer?</Text>
+          <Text>
+            When you ask a question, we send the text you type to our server and our AI provider.
+            You can change this later in Settings.
+          </Text>
+          <TouchableOpacity
+            onPress={() => save('allowed')}
+            style={{ backgroundColor: '#16a34a', padding: 18, borderRadius: 12, alignItems: 'center' }}
+          >
+            <Text style={{ color: 'white', fontSize: 20, fontWeight: 'bold' }}>Allow</Text>
+          </TouchableOpacity>
+          <Text
+            onPress={() => save('declined')}
+            style={{ fontSize: 10, color: '#ccc', alignSelf: 'flex-end' }}
+          >
+            Not now
+          </Text>
+        </View>
+      </Modal>
+    </View>
+  );
+}

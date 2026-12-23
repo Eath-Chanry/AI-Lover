@@ -1,0 +1,67 @@
+data class LessonItem(val id: Int, val title: String, val minutes: Int, val done: Boolean)
+
+val lessons = listOf(
+    LessonItem(1, "Your first screen", 15, done = true),
+    LessonItem(2, "State and input", 20, done = false),
+    LessonItem(3, "Lists and navigation", 20, done = false),
+)
+
+@Composable
+fun LessonApp() {
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = "lessons") {
+        composable("lessons") {
+            LessonList(onOpen = { id -> nav.navigate("lesson/$id") })
+        }
+        composable(
+            route = "lesson/{id}",
+            arguments = listOf(navArgument("id") { type = NavType.IntType }),
+        ) { entry ->
+            val lessonId = entry.arguments?.getInt("id")
+            val lesson = lessons.firstOrNull { it.id == lessonId }
+            if (lesson != null) {
+                LessonDetail(lesson, onBack = { nav.popBackStack() })
+            }
+        }
+    }
+}
+
+@Composable
+fun LessonList(onOpen: (Int) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize()) {
+        items(items = lessons, key = { lesson -> lesson.id }) { lesson ->
+            LessonRow(lesson, Modifier.clickable { onOpen(lesson.id) })
+            HorizontalDivider()
+        }
+    }
+}
+
+@Composable
+fun LessonRow(lesson: LessonItem, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(lesson.title, style = MaterialTheme.typography.titleMedium)
+            Text("${lesson.minutes} min", style = MaterialTheme.typography.bodySmall)
+        }
+        if (lesson.done) {
+            Icon(Icons.Default.CheckCircle, contentDescription = "Done")
+        }
+    }
+}
+
+@Composable
+fun LessonDetail(lesson: LessonItem, onBack: () -> Unit) {
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+        }
+        Text(lesson.title, style = MaterialTheme.typography.headlineMedium)
+        Text("Takes about ${lesson.minutes} minutes")
+        Button(onClick = { }) { Text("Start") }
+    }
+}

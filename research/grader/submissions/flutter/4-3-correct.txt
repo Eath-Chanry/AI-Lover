@@ -1,0 +1,30 @@
+# PhraseMate
+
+PhraseMate helps travellers in Korea understand menus and signs by turning a photo into a simple English explanation.
+
+## Demo
+[Watch the 60-second demo](docs/phrasemate-demo.mp4)
+
+| Scan | Result | Consent |
+| --- | --- | --- |
+| ![Scan screen](docs/scan.png) | ![Result screen](docs/result.png) | ![Consent sheet](docs/consent.png) |
+
+## The AI feature
+- **What it does:** reads Korean text in a photo, then explains it in one or two easy English sentences.
+- **Runs:** both. Text recognition happens on the phone. The explanation is written in the cloud, through my own server.
+- **Data sent:** only the recognised text, after phone numbers and emails are removed. The photo, your location and your name are never sent.
+- **Safety:** a consent sheet before the first request, redaction on the phone, and a Report button under every answer.
+
+## Built with
+- Flutter (Dart), Android and iOS
+- `google_mlkit_text_recognition`, `camera`, `http`, `shared_preferences`
+- A small Node server that holds the API key
+
+## How I tested it
+- Unit tests: 14 tests for redaction, JSON parsing and retry rules, all passing (`flutter test`)
+- Eval set: 25 real menu and sign photos; 22 of 25 explanations were correct, a pass rate of 88%
+- The 3 failures were all handwritten menus
+
+## What I learned / what's next
+- Showing words as they stream in made the app feel much faster.
+- Handwriting is still weak, so next I want to warn the user when the text is hard to read.

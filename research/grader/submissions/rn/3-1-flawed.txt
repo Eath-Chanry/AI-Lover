@@ -1,0 +1,25 @@
+export type Engine = 'onDevice' | 'cloud';
+export type TaskKind = 'readText' | 'translate' | 'chat' | 'write';
+
+export type AIRequest = {
+  kind: TaskKind;
+  isOnline: boolean;
+  containsPrivateData: boolean;
+  userAllowsCloud: boolean;
+};
+
+export function chooseEngine(request: AIRequest): Engine {
+  // no internet
+  if (request.isOnline === false) {
+    return 'onDevice';
+  }
+  // private data stays on the phone
+  if (request.containsPrivateData) {
+    return 'onDevice';
+  }
+  // big tasks
+  if (request.kind === 'chat' || request.kind === 'write' && request.userAllowsCloud) {
+    return 'cloud';
+  }
+  return 'onDevice';
+}

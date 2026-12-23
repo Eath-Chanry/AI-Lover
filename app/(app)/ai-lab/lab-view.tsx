@@ -575,7 +575,7 @@ function SuiteView({
             <div className="flex flex-wrap items-center gap-2.5 rounded-2xl bg-accent-soft p-3.5 text-sm leading-normal text-accent-soft-foreground">
               <Bot className="size-5 shrink-0" aria-hidden />
               <span className="min-w-0 flex-[1_1_240px]">
-                {firstFail ? `Test ${firstFailIdx} failed: ${firstWhy}.` : `${safetyFails} safety problem${safetyFails === 1 ? "" : "s"} found.`} Tap “Fix with AI” to get a better prompt, then test again.
+                {firstFail ? `Test ${firstFailIdx} failed: ${firstWhy.replace(/\.$/, "")}.` : `${safetyFails} safety problem${safetyFails === 1 ? "" : "s"} found.`} Tap “Fix with AI” to get a better prompt, then test again.
               </span>
               <button type="button" onClick={fixWithAi} disabled={!fixable || running} className={buttonVariants({ size: "sm", variant: "primary" })}>Fix with AI</button>
             </div>

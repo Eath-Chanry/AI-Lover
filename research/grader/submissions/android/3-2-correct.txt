@@ -1,0 +1,64 @@
+// Simple version with SharedPreferences. (DataStore is the modern choice for real apps.)
+private const val CONSENT_KEY = "aiConsent"
+
+@Composable
+fun AskWithConsent() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
+    // "unknown", "allowed" or "declined"
+    var consent by remember { mutableStateOf(prefs.getString(CONSENT_KEY, "unknown") ?: "unknown") }
+    var showDialog by remember { mutableStateOf(false) }
+    var answer by remember { mutableStateOf("") }
+
+    fun sendRequest() {
+        answer = "Here is your AI answer."
+    }
+
+    fun choose(value: String) {
+        consent = value
+        prefs.edit().putString(CONSENT_KEY, value).apply()
+        showDialog = false
+    }
+
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(
+            onClick = {
+                when (consent) {
+                    "unknown" -> showDialog = true
+                    "allowed" -> sendRequest()
+                }
+            },
+            enabled = consent != "declined",
+        ) {
+            Text("Ask AI")
+        }
+        if (consent == "declined") {
+            Text("AI is off. Turn it on in Settings.")
+        }
+        if (answer.isNotEmpty()) {
+            Text(answer)
+        }
+    }
+
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = { Text("Use AI to answer?") },
+            text = {
+                Text(
+                    "We send the text you type. It goes to our server and our AI provider. " +
+                        "It is never used to train AI."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    choose("allowed")
+                    sendRequest()
+                }) { Text("Allow") }
+            },
+            dismissButton = {
+                TextButton(onClick = { choose("declined") }) { Text("Not now") }
+            },
+        )
+    }
+}

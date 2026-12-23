@@ -1,0 +1,51 @@
+// Simple version with SharedPreferences. (DataStore is the modern choice for real apps.)
+@Composable
+fun AskWithConsent() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
+    // "unknown", "allowed" or "declined"
+    var consent by remember { mutableStateOf(prefs.getString("aiConsent", "unknown")!!) }
+    var showDialog by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf("") }
+
+    fun save(value: String) {
+        consent = value
+        prefs.edit().putString("aiConsent", value).apply()
+    }
+
+    Column(Modifier.padding(16.dp)) {
+        Button(onClick = {
+            if (consent == "allowed") {
+                result = "AI answer goes here"
+            } else {
+                showDialog = true
+            }
+        }) { Text("Ask AI") }
+
+        if (consent == "declined") {
+            Text("AI is off. Turn it on in Settings.")
+        }
+        Text(result)
+    }
+
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = { Text("Use AI to answer?") },
+            text = { Text("To answer you, we send the text you type to our server and our AI provider.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    save("allowed")
+                    showDialog = false
+                    result = "AI answer goes here"
+                }) { Text("Allow") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    save("declined")
+                    showDialog = false
+                }) { Text("Not now") }
+            },
+        )
+    }
+}

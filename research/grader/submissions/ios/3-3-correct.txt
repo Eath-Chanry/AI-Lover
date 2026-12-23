@@ -1,0 +1,33 @@
+import Testing
+@testable import MyApp
+
+// Last run (Cmd+U, iPhone 16 simulator): 5 tests passed, 0 failed.
+
+@Test func parsesGoodJSON() {
+    let list = parseTasks(#"{"tasks":[{"title":"Read lesson","minutes":15}]}"#)
+    #expect(list?.tasks.count == 1)
+    #expect(list?.tasks.first?.minutes == 15)
+}
+
+@Test func returnsNilWhenTextIsNotJSON() {
+    let result = parseTasks("Sure! Here are your tasks: read, write")
+    #expect(result == nil)
+}
+
+@Test func returnsNilWhenThereAreNoTasks() {
+    let result = parseTasks(#"{"tasks":[]}"#)
+    #expect(result == nil)
+}
+
+@Test func returnsNilWhenATaskTakesZeroMinutes() {
+    let result = parseTasks(#"{"tasks":[{"title":"Read lesson","minutes":0}]}"#)
+    #expect(result == nil)
+}
+
+@Test func unknownFieldsDoNotBreakParsing() throws {
+    let json = #"{"tasks":[{"title":"Buy rice","minutes":10,"note":"hi","color":"blue"}],"model":"demo"}"#
+    let list = try #require(parseTasks(json))
+    #expect(list.tasks.count == 1)
+    #expect(list.tasks[0].title == "Buy rice")
+    #expect(list.tasks[0].minutes == 10)
+}

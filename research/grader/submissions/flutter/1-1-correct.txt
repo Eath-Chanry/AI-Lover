@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 12,
+            children: [
+              Text(
+                'AppMind',
+                style: theme.textTheme.displaySmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                'Learn mobile + AI',
+                style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey[600]),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(minimumSize: const Size(160, 52)),
+                onPressed: () => debugPrint('get started'),
+                child: const Text('Get started'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

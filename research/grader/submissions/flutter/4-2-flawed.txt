@@ -1,0 +1,17 @@
+# pubspec.yaml
+name: receipt_buddy
+description: "Scan a paper receipt and see what you spent."
+version: 1.0.0+0
+
+# ios/Runner/Info.plist
+<key>CFBundleIdentifier</key>
+<string>com.daralim.receiptbuddy</string>
+<key>NSCameraUsageDescription</key>
+<string>This app requires camera access.</string>
+
+# android/app/src/main/AndroidManifest.xml
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+
+# android/app/build.gradle
+applicationId "com.daralim.receiptbuddy"

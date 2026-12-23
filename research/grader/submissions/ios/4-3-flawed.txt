@@ -1,0 +1,27 @@
+# MealSnap
+
+This is my final project for the mobile + AI course, made with SwiftUI.
+
+## Demo
+Video (58 seconds): https://example.com/mealsnap-demo
+
+![Home screen](images/home.png)
+![Result screen](images/result.png)
+
+## The AI feature
+- What it does: you take a picture of your meal and it lists the foods and gives one healthy tip
+- Runs: both. The food labels are found on-device, and the tip is written in the cloud through my server
+- Data sent: only the list of food names. The photo is never sent
+- Safety: consent screen before the first request, and a report button on each tip
+
+## Built with
+- Swift + SwiftUI, iOS 17 or newer
+- Vision and Core ML
+
+## How I tested it
+- Unit tests: 8 tests, all green (Cmd+U in Xcode)
+- Eval set: I tried it on some of my own meals and the tips looked good most of the time
+
+## What I learned / what's next
+- Small prompts work better than long ones
+- Next I want to add a weekly report

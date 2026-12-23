@@ -1,0 +1,43 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:my_app/parse_tasks.dart';
+
+// Ran in VS Code with "flutter test":
+// 00:02 +6: All tests passed!
+void main() {
+  group('parseTasks', () {
+    test('parses good JSON', () {
+      final tasks = parseTasks('{"tasks":[{"title":"Read lesson","minutes":15}]}');
+      expect(tasks, hasLength(1));
+      expect(tasks!.first.minutes, 15);
+    });
+
+    test('keeps every task when there are several', () {
+      final tasks = parseTasks(
+        '{"tasks":[{"title":"Read lesson","minutes":15},{"title":"Do lab","minutes":30}]}',
+      );
+      expect(tasks, hasLength(2));
+      expect(tasks!.last.title, 'Do lab');
+    });
+
+    test('returns null when the JSON is cut off', () {
+      expect(parseTasks('{"tasks":[{"title":"Read'), isNull);
+    });
+
+    test('returns null when there are no tasks', () {
+      expect(parseTasks('{"tasks":[]}'), isNull);
+    });
+
+    test('returns null when a task takes 0 minutes', () {
+      expect(parseTasks('{"tasks":[{"title":"Read lesson","minutes":0}]}'), isNull);
+    });
+
+    test('does not mind fields it does not know', () {
+      const json =
+          '{"tasks":[{"title":"Read lesson","minutes":15,"note":"hi","color":"blue"}],"model":"x"}';
+      final tasks = parseTasks(json);
+      expect(tasks, isNotNull);
+      expect(tasks!.single.title, 'Read lesson');
+      expect(tasks.single.minutes, 15);
+    });
+  });
+}

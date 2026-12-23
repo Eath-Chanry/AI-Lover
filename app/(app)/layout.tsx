@@ -1,4 +1,5 @@
 import { ActivityTracker } from "@/components/activity-tracker";
+import { SampleBanner } from "@/components/sample-banner";
 import { Sidebar } from "@/components/sidebar";
 import { TutorProvider } from "@/components/tutor";
 
@@ -9,6 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <TutorProvider>
       <ActivityTracker />
+      <SampleBanner />
       <div className="flex min-h-screen flex-col pb-20 md:flex-row md:pb-0">
         <Sidebar />
         {children}

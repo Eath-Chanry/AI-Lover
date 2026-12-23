@@ -1,0 +1,33 @@
+@Composable
+fun PromptBox() {
+    var text by rememberSaveable { mutableStateOf("") }
+    var lastSent by rememberSaveable { mutableStateOf("") }
+    val limit = 200
+
+    val canSend = text.isNotEmpty() && text.length <= limit
+
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it },
+            label = { Text("Ask the AI…") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            "${text.length} / $limit",
+            color = if (text.length > limit) Color.Red else Color.Gray
+        )
+        Button(
+            onClick = {
+                text = ""
+                lastSent = text
+            },
+            enabled = canSend
+        ) {
+            Text("Send")
+        }
+        if (lastSent.isNotEmpty()) {
+            Text("You sent: $lastSent")
+        }
+    }
+}

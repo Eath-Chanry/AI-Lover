@@ -1,0 +1,61 @@
+// flutter pub add shared_preferences
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<String> loadConsent() async =>
+    (await SharedPreferences.getInstance()).getString('aiConsent') ?? 'unknown';
+
+Future<void> saveConsent(String value) async =>
+    (await SharedPreferences.getInstance()).setString('aiConsent', value);
+
+void sendToAI() {
+  debugPrint('sending the question to our server');
+}
+
+Future<void> onAskPressed(BuildContext context) async {
+  final consent = await loadConsent();
+  if (!context.mounted) return;
+
+  if (consent == 'allowed') {
+    sendToAI();
+    return;
+  }
+
+  final allowed = await showModalBottomSheet<bool>(
+    context: context,
+    builder: (context) => Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Use AI to answer?', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          const Text('The text you type is sent to get an answer.'),
+          const Text('It goes to our server and our AI provider.'),
+          const Text('It is not used to train AI.'),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Allow'),
+          ),
+          const SizedBox(height: 8),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Not now'),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  if (allowed == true) {
+    await saveConsent('allowed');
+    sendToAI();
+  } else {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('AI is off. Turn it on in Settings.')),
+    );
+  }
+}

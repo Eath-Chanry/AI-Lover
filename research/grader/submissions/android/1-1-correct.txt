@@ -1,0 +1,35 @@
+@Composable
+fun WelcomeScreen(onStart: () -> Unit = {}) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = "AppMind",
+            style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+        )
+        Text(
+            text = "Learn mobile + AI",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Button(
+            onClick = onStart,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+        ) {
+            Text("Get started")
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun WelcomeScreenPreview() {
+    MaterialTheme {
+        WelcomeScreen()
+    }
+}

@@ -7,7 +7,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button, Spinner } from "@heroui/react";
 import { ArrowLeft, ArrowRight, Check, Info, Sparkles } from "lucide-react";
-import { NeedsProfile } from "@/components/ui";
 import {
   getLesson,
   keyIdea,
@@ -20,10 +19,12 @@ import {
 import { PLATFORMS, type Platform } from "@/lib/profile";
 import { codeKey, useKnownLessons, useProgress } from "@/lib/progress";
 import { useSettings } from "@/lib/settings";
-import { useProfile } from "@/lib/use-profile";
+import { useGuestPlatform, useProfile } from "@/lib/use-profile";
 import { useXp, XP_FOR } from "@/lib/xp";
+import { GuestNote } from "../guest-note";
 import { CodeBlock, CopyButton, PlatformSwitch } from "./code-block";
 import { CodeEditor, fileNameFor, TaskCard, type ConsoleLine } from "./code-lab";
+import { InShort } from "./in-short";
 import { hasPreview } from "./phone-preview";
 import { Quiz } from "./quiz";
 import { SidePanel, type AskRequest, type PanelTab } from "./side-panel";
@@ -41,6 +42,7 @@ export function LessonView({ id }: { id: string }) {
   const [profile, , profileLoaded] = useProfile();
   const { progress, loaded, isDone, saveCode, resetCode, toggleCheck, markRead, saveLabRun } = useProgress();
   const known = useKnownLessons();
+  const [guest] = useGuestPlatform();
   const [settings] = useSettings();
   const { award } = useXp();
   const [picked, setPicked] = useState<Platform | null>(null);
@@ -54,7 +56,7 @@ export function LessonView({ id }: { id: string }) {
   const topRef = useRef<HTMLDivElement>(null);
 
   const lesson = getLesson(id);
-  const platform: Platform = picked ?? profile?.platform ?? "flutter";
+  const platform: Platform = picked ?? profile?.platform ?? guest;
   const starter = lesson?.lab.starter[platform] ?? "";
   const code = progress.code[codeKey(id, platform)] ?? starter;
 
@@ -98,7 +100,6 @@ export function LessonView({ id }: { id: string }) {
   }, [lesson, progress.checks, id, platform, code, consoleLines]);
 
   if (!profileLoaded || !loaded || !step) return <main className="flex flex-1 items-center justify-center"><Spinner /></main>;
-  if (!profile) return <NeedsProfile />;
   if (!lesson) return null; // the server page already 404s unknown ids
 
   const mod = moduleOf(lesson.id)!;
@@ -163,7 +164,7 @@ export function LessonView({ id }: { id: string }) {
       lines.push({
         kind: "info",
         text: data.demo
-          ? "Demo check: simple rules read your code (add an AI key for Claude). Nothing was compiled or run."
+          ? "Quick check: simple rules looked for patterns in your code. They are right about 4 times in 5, so if you are sure an item is done, tick it yourself. Nothing was compiled or run."
           : "Claude read your code. Nothing was compiled or run.",
       });
       setConsoleLines(lines);
@@ -226,7 +227,7 @@ export function LessonView({ id }: { id: string }) {
       <div ref={topRef} className="flex scroll-mt-4 flex-wrap items-center gap-4">
         <div className="min-w-0 flex-[1_1_360px]">
           <p className="text-[13px] text-muted">
-            <Link href="/lessons" className="hover:text-foreground">{PLATFORMS[profile.platform].name} + AI</Link> · Module {mod.n} · Lesson {inModule}
+            <Link href="/lessons" className="hover:text-foreground">{PLATFORMS[profile?.platform ?? guest].name} + AI</Link> · Module {mod.n} · Lesson {inModule}
           </p>
           <h1 className="text-2xl font-bold tracking-[-0.02em]">{lesson.title}</h1>
         </div>
@@ -260,6 +261,7 @@ export function LessonView({ id }: { id: string }) {
         </Button>
       </div>
 
+      {!profile && <GuestNote />}
       {isKnown && (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-success-soft px-4 py-3 text-sm text-success-soft-foreground">
           <Sparkles className="size-4 shrink-0" aria-hidden />
@@ -276,6 +278,7 @@ export function LessonView({ id }: { id: string }) {
       {step === "read" && (
         <div className="flex flex-wrap items-stretch gap-4">
           <Reading lessonId={lesson.id} onSeen={(i) => markRead(lesson.id, i)}>
+            <InShort lessonId={lesson.id} />
             {lesson.sections.map((s, i) => (
               <section key={i} data-section={i} className="flex flex-col gap-2.5">
                 {s.heading && <h2 className="text-lg font-semibold">{s.heading}</h2>}

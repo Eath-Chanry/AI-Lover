@@ -1,0 +1,27 @@
+import SwiftUI
+
+struct WelcomeView: View {
+    var onStart: () -> Void = {}
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("AppMind")
+                .font(.largeTitle.weight(.bold))
+
+            Text("Learn mobile + AI")
+                .foregroundStyle(.secondary)
+
+            Button(action: onStart) {
+                Text("Get started")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+        }
+        .padding(24)
+    }
+}
+
+#Preview {
+    WelcomeView()
+}

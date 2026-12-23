@@ -1,0 +1,35 @@
+# Spec: Study card maker (AI feature)
+
+## Goal (one sentence)
+Let students paste their class notes and get five question-and-answer study cards.
+
+## User story
+As a university student, I want to make study cards from my notes, so that I can revise on the bus.
+
+## Screens
+1. Home with a big text box for notes and a "Make cards" button
+2. Cards screen: swipe through the 5 cards, tap a card to see the answer, "Report" button at the bottom
+
+## Data and AI
+- On-device: counts the words in the notes
+- Cloud (through OUR server at /api/cards): makes the cards
+- Sent to the server: whatever information the AI needs to do a good job
+
+## Rules (must follow)
+- Tech: React Native with Expo + TypeScript, Android and iOS
+- No API keys in the app. Never.
+- Ask for consent before the first cloud request.
+- Show loading, success and error states.
+- Never make more than 5 cards at a time.
+
+## Done when
+- [ ] Pasting notes and tapping "Make cards" shows 5 cards
+- [ ] Tapping a card shows its answer
+- [ ] The app feels modern and students love using it
+- [ ] The AI is smart enough
+- [ ] Tests for parsing and redaction pass (npx jest)
+
+## Out of scope (don't build yet)
+- Sharing cards with friends
+- Dark mode
+- Reminders

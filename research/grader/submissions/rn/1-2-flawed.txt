@@ -1,0 +1,33 @@
+import { useState } from 'react';
+import { Button, Text, TextInput, View } from 'react-native';
+
+const LIMIT = 200;
+
+export function PromptBox() {
+  const [text, setText] = useState('');
+  const [lastSent, setLastSent] = useState('');
+
+  const canSend = text.length > 0 && text.length <= LIMIT;
+
+  function send() {
+    setLastSent(text);
+    setText('');
+  }
+
+  return (
+    <View style={{ padding: 16, gap: 12 }}>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder="Ask the AI…"
+        accessibilityLabel="Your question"
+        multiline
+      />
+      <Text style={{ color: text.length > LIMIT ? 'red' : 'gray' }}>
+        {text.length} / {LIMIT}
+      </Text>
+      <Button title="Send" disabled={!canSend} onPress={send} />
+      {lastSent ? <Text>You sent: {lastSent}</Text> : null}
+    </View>
+  );
+}

@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+
+class PromptBox extends StatefulWidget {
+  const PromptBox({super.key});
+
+  @override
+  State<PromptBox> createState() => _PromptBoxState();
+}
+
+class _PromptBoxState extends State<PromptBox> {
+  final _controller = TextEditingController();
+  String _text = '';
+  String _lastSent = '';
+  static const _limit = 200;
+
+  bool get _canSend => _text.trim().isNotEmpty && _text.length <= _limit;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _controller,
+          decoration: const InputDecoration(labelText: 'Ask the AI…'),
+          onChanged: (v) => setState(() => _text = v),
+        ),
+        Text(
+          '${_text.length} / $_limit',
+          style: TextStyle(color: _text.length > _limit ? Colors.red : Colors.black54),
+        ),
+        FilledButton(
+          onPressed: _canSend ? _send : null,
+          child: const Text('Send'),
+        ),
+        if (_lastSent != '') Text('You sent: $_lastSent'),
+      ],
+    );
+  }
+
+  void _send() {
+    setState(() {
+      _controller.clear();
+      _text = '';
+      _lastSent = _controller.text;
+    });
+  }
+}

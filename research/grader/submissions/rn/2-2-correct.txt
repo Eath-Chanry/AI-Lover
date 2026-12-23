@@ -1,0 +1,53 @@
+import { useEffect, useRef, useState } from 'react';
+import { Button, Text, View } from 'react-native';
+
+// Pretend stream: one word every 200 ms. Stops when the signal aborts.
+async function fakeStream(onText: (t: string) => void, signal: AbortSignal) {
+  for (const word of 'Streaming makes your AI app feel fast and friendly to use'.split(' ')) {
+    await new Promise((r) => setTimeout(r, 200));
+    if (signal.aborted) return;
+    onText(word + ' ');
+  }
+}
+
+export function StreamScreen() {
+  const [reply, setReply] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  const running = useRef<AbortController | null>(null);
+
+  // Cancel whatever is still running when the user leaves the screen.
+  useEffect(() => {
+    return () => running.current?.abort();
+  }, []);
+
+  async function start() {
+    const current = new AbortController();
+    running.current = current;
+    setReply('');
+    setStreaming(true);
+
+    await fakeStream((chunk) => setReply((soFar) => soFar + chunk), current.signal);
+
+    // stop() already updated the screen if this one was cancelled
+    if (!current.signal.aborted) {
+      setStreaming(false);
+    }
+  }
+
+  function stop() {
+    running.current?.abort();
+    setStreaming(false);
+    setReply((soFar) => soFar.trimEnd() + ' (stopped)');
+  }
+
+  return (
+    <View style={{ padding: 16, gap: 12 }}>
+      <Text>{reply}</Text>
+      {streaming ? (
+        <Button title="Stop" color="#b91c1c" onPress={stop} />
+      ) : (
+        <Button title="Ask" onPress={start} />
+      )}
+    </View>
+  );
+}

@@ -1,0 +1,35 @@
+export type AIError =
+  | { kind: 'timedOut' }
+  | { kind: 'server'; status: number }
+  | { kind: 'badOutput' };
+
+const TOO_MANY_REQUESTS = 429;
+
+const isServerDown = (status: number) => status >= 500 && status <= 599;
+
+/** A short, friendly message for each error. */
+export function friendlyMessage(error: AIError): string {
+  switch (error.kind) {
+    case 'timedOut':
+      return 'This is taking longer than usual. Please try again.';
+    case 'server':
+      if (error.status === TOO_MANY_REQUESTS) {
+        return 'Lots of people are asking right now. Please try again in a minute.';
+      }
+      if (isServerDown(error.status)) {
+        return 'Our service is having a short break. Please try again soon.';
+      }
+      return "We couldn't answer that. Please try asking in a different way.";
+    case 'badOutput':
+      return "We couldn't read the answer this time. Please ask again.";
+  }
+}
+
+/** Only problems that can go away by themselves are worth another try. */
+export function shouldRetry(error: AIError): boolean {
+  if (error.kind === 'timedOut') return true;
+  if (error.kind === 'server') {
+    return error.status === TOO_MANY_REQUESTS || isServerDown(error.status);
+  }
+  return false;
+}

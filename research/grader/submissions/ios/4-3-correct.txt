@@ -1,0 +1,29 @@
+# PageBuddy
+
+PageBuddy helps university students turn a photo of their handwritten notes into a five-line summary they can study from.
+
+## Demo
+- 60-second screen recording: https://example.com/pagebuddy/demo.mp4
+
+| Scan | Summary | Consent |
+| --- | --- | --- |
+| ![Scan screen](docs/scan.png) | ![Summary screen](docs/summary.png) | ![Consent sheet](docs/consent.png) |
+
+## The AI feature
+- What it does: reads the text in a photo, then writes a short summary with the key terms in bold.
+- Runs: both. Text recognition runs on the phone with Apple's Vision framework. The summary is written in the cloud, through my own server at /api/summarize.
+- Data sent: only the recognised text, after emails and phone numbers are removed. The photo, your name and your location never leave the phone.
+- Safety: a consent screen before the first request, redaction on the phone, and a Report button under every summary.
+
+## Built with
+- Swift + SwiftUI, iOS 17 or newer
+- Vision (text recognition), Swift Testing
+- A small Node.js server that keeps the API key
+
+## How I tested it
+- Unit tests: 14 tests for parsing, redaction and retry rules, all passing (run with Cmd+U in Xcode)
+- Eval set: 25 real note pages, pass rate 88% (22 of 25). The 3 failures were very messy handwriting.
+
+## What I learned / what's next
+- Cleaning the text before sending it made the summaries better, not just safer.
+- Next: support for Khmer handwriting.

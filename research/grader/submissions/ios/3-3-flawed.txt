@@ -1,0 +1,27 @@
+import Testing
+@testable import MyApp
+
+@Test func parsesGoodJSON() {
+    let list = parseTasks(#"{"tasks":[{"title":"Read lesson","minutes":15}]}"#)
+    #expect(list?.tasks.count == 1)
+    #expect(list?.tasks.first?.minutes == 15)
+}
+
+@Test func rejectsBrokenJSON() {
+    #expect(parseTasks("{tasks: oops") == nil)
+}
+
+@Test func handlesEmptyList() {
+    let list = parseTasks(#"{"tasks":[]}"#)
+    #expect(list?.tasks.count == 0)
+}
+
+@Test func rejectsZeroMinutes() {
+    #expect(parseTasks(#"{"tasks":[{"title":"Read lesson","minutes":0}]}"#) == nil)
+}
+
+@Test func ignoresExtraFields() {
+    let list = parseTasks(#"{"tasks":[{"title":"Read lesson","minutes":15,"note":"hi"}]}"#)
+    #expect(list?.tasks.count == 1)
+    #expect(list?.tasks.first?.title == "Read lesson")
+}

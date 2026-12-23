@@ -1,0 +1,50 @@
+import { useState } from 'react';
+import { ActivityIndicator, Button, Text, TextInput, View } from 'react-native';
+
+// Pretend server call: waits 1 second, fails sometimes.
+async function askAI(prompt: string): Promise<string> {
+  await new Promise((r) => setTimeout(r, 1000));
+  if (Math.random() < 0.5) throw new Error('timeout');
+  return `Here is an answer to: ${prompt}`;
+}
+
+type Status =
+  | { name: 'idle' }
+  | { name: 'waiting' }
+  | { name: 'answered'; reply: string }
+  | { name: 'failed' };
+
+export function AskScreen() {
+  const [question, setQuestion] = useState('');
+  const [status, setStatus] = useState<Status>({ name: 'idle' });
+
+  const isWaiting = status.name === 'waiting';
+  const hasQuestion = question.trim().length > 0;
+
+  const submit = async () => {
+    setStatus({ name: 'waiting' });
+    try {
+      const reply = await askAI(question);
+      setStatus({ name: 'answered', reply });
+    } catch {
+      setStatus({ name: 'failed' });
+    }
+  };
+
+  return (
+    <View style={{ padding: 16, gap: 12 }}>
+      <TextInput
+        value={question}
+        onChangeText={setQuestion}
+        placeholder="Your question"
+        accessibilityLabel="Your question"
+      />
+      <Button title="Ask" onPress={submit} disabled={isWaiting || !hasQuestion} />
+      {isWaiting && <ActivityIndicator accessibilityLabel="Waiting for the answer" />}
+      {status.name === 'answered' && <Text>{status.reply}</Text>}
+      {status.name === 'failed' && (
+        <Text style={{ color: 'red' }}>Something went wrong. Please try again.</Text>
+      )}
+    </View>
+  );
+}

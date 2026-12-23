@@ -1,0 +1,36 @@
+# Spec: Ask-a-photo (AI feature)
+
+## Goal (one sentence)
+Let students take a photo of a page of class notes and get a five-line summary to study from.
+
+## User story
+As a university student, I want to scan my handwritten notes, so that I can review them quickly before an exam.
+
+## Screens
+1. Home with a "Scan note" button and a list of old summaries
+2. Camera screen to take the photo
+3. Result screen with the summary and "Copy" / "Report" buttons
+
+## Data and AI
+- On-device: some of the work, to save money
+- Cloud (through OUR server at /api/summarize): the AI part
+- Sent to the server: the data that the AI needs to make the summary
+
+## Rules (must follow)
+- Tech: Swift + SwiftUI, iOS 17 or newer
+- No API keys in the app. Never.
+- Ask for consent before the first cloud request.
+- Show loading, success and error states.
+- The summary must be in the same language as the note.
+
+## Done when
+- [ ] Tapping "Scan note" opens the camera
+- [ ] After taking a photo, the Result screen shows a summary with five lines
+- [ ] The app feels fast and the design looks modern
+- [ ] The AI is smart enough for all students
+- [ ] Tests for parsing and redaction pass (Cmd+U in Xcode)
+
+## Out of scope (don't build yet)
+- Sharing summaries with friends
+- PDF import
+- Android version

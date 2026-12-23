@@ -1,0 +1,26 @@
+sealed class AIError {
+    data object TimedOut : AIError()
+    data class Server(val status: Int) : AIError()
+    data object BadOutput : AIError()
+}
+
+private const val TOO_MANY_REQUESTS = 429
+private val serverProblems = 500..599
+
+/** Short text we can show directly to the user. */
+fun friendlyMessage(error: AIError): String = when (error) {
+    AIError.TimedOut -> "This is taking longer than usual. Please try again."
+    is AIError.Server -> when (error.status) {
+        TOO_MANY_REQUESTS -> "Lots of people are asking right now. Please try again in a minute."
+        in serverProblems -> "Our AI helper is having a short break. Please try again soon."
+        else -> "We couldn't answer that one. Try asking in a different way."
+    }
+    AIError.BadOutput -> "The answer came back a bit mixed up. Please ask again."
+}
+
+/** Only problems that can go away by themselves are worth another try. */
+fun shouldRetry(error: AIError): Boolean = when (error) {
+    AIError.TimedOut -> true
+    is AIError.Server -> error.status == TOO_MANY_REQUESTS || error.status in serverProblems
+    AIError.BadOutput -> false
+}

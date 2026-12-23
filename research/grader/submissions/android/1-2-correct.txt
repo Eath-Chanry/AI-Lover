@@ -1,0 +1,42 @@
+private const val MAX_CHARS = 200
+
+@Composable
+fun PromptBox() {
+    var draft by rememberSaveable { mutableStateOf("") }
+    var sentMessage by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val isTooLong = draft.length > MAX_CHARS
+    val isEmpty = draft.trim().isEmpty()
+
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = draft,
+            onValueChange = { draft = it },
+            label = { Text("Ask the AI…") },
+            isError = isTooLong,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "${draft.length} / $MAX_CHARS",
+                color = if (isTooLong) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                enabled = !isEmpty && !isTooLong,
+                onClick = {
+                    sentMessage = draft
+                    draft = ""
+                },
+            ) {
+                Text("Send")
+            }
+        }
+        sentMessage?.let { message ->
+            Text("You sent: $message")
+        }
+    }
+}

@@ -1,0 +1,44 @@
+// Pretend stream: one word every 200 ms.
+fun fakeStream(): Flow<String> = flow {
+    for (word in "Streaming makes your AI app feel fast and friendly to use".split(" ")) {
+        delay(200)
+        emit("$word ")
+    }
+}
+
+class ChatViewModel : ViewModel() {
+    var reply by mutableStateOf("")
+        private set
+    private var job: Job? = null
+    var isStreaming by mutableStateOf(false)
+        private set
+
+    fun start() {
+        reply = ""
+        isStreaming = true
+        job = viewModelScope.launch {
+            fakeStream().collect { reply += it }
+            isStreaming = false
+        }
+    }
+
+    fun stop() {
+        if (!isStreaming) return
+        job?.cancel()
+        job = null
+        isStreaming = false
+        reply = "${reply.trimEnd()} (stopped)"
+    }
+}
+
+@Composable
+fun StreamScreen(vm: ChatViewModel = viewModel()) {
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(vm.reply)
+        if (vm.isStreaming) {
+            OutlinedButton(onClick = vm::stop) { Text("Stop") }
+        } else {
+            Button(onClick = vm::start) { Text("Ask") }
+        }
+    }
+}

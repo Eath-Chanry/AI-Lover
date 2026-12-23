@@ -1,0 +1,586 @@
+{
+  "rules": {
+    "submissions": 96,
+    "items": 400,
+    "done": 322,
+    "notDone": 78,
+    "agree": 325,
+    "falseFail": 43,
+    "falsePass": 32,
+    "accuracy": 0.813,
+    "falseFailRate": 0.134,
+    "falsePassRate": 0.41,
+    "accuracy95": [
+      0.768,
+      0.854
+    ],
+    "kappa": 0.433,
+    "baselineAccuracy": 0.805,
+    "correctFullyPassed": {
+      "n": 28,
+      "of": 48
+    },
+    "flawedCaught": {
+      "n": 33,
+      "of": 48
+    },
+    "byPlatform": {
+      "ios": {
+        "items": 100,
+        "done": 80,
+        "notDone": 20,
+        "agree": 86,
+        "falseFail": 4,
+        "falsePass": 10,
+        "accuracy": 0.86,
+        "falseFailRate": 0.05,
+        "falsePassRate": 0.5
+      },
+      "android": {
+        "items": 100,
+        "done": 80,
+        "notDone": 20,
+        "agree": 80,
+        "falseFail": 15,
+        "falsePass": 5,
+        "accuracy": 0.8,
+        "falseFailRate": 0.188,
+        "falsePassRate": 0.25
+      },
+      "flutter": {
+        "items": 100,
+        "done": 81,
+        "notDone": 19,
+        "agree": 80,
+        "falseFail": 11,
+        "falsePass": 9,
+        "accuracy": 0.8,
+        "falseFailRate": 0.136,
+        "falsePassRate": 0.474
+      },
+      "rn": {
+        "items": 100,
+        "done": 81,
+        "notDone": 19,
+        "agree": 79,
+        "falseFail": 13,
+        "falsePass": 8,
+        "accuracy": 0.79,
+        "falseFailRate": 0.16,
+        "falsePassRate": 0.421
+      }
+    },
+    "byLesson": {
+      "1-1": {
+        "items": 32,
+        "done": 28,
+        "notDone": 4,
+        "agree": 27,
+        "falseFail": 3,
+        "falsePass": 2,
+        "accuracy": 0.844,
+        "falseFailRate": 0.107,
+        "falsePassRate": 0.5
+      },
+      "1-2": {
+        "items": 32,
+        "done": 26,
+        "notDone": 6,
+        "agree": 23,
+        "falseFail": 6,
+        "falsePass": 3,
+        "accuracy": 0.719,
+        "falseFailRate": 0.231,
+        "falsePassRate": 0.5
+      },
+      "1-3": {
+        "items": 32,
+        "done": 26,
+        "notDone": 6,
+        "agree": 28,
+        "falseFail": 1,
+        "falsePass": 3,
+        "accuracy": 0.875,
+        "falseFailRate": 0.038,
+        "falsePassRate": 0.5
+      },
+      "2-1": {
+        "items": 40,
+        "done": 32,
+        "notDone": 8,
+        "agree": 30,
+        "falseFail": 10,
+        "falsePass": 0,
+        "accuracy": 0.75,
+        "falseFailRate": 0.313,
+        "falsePassRate": 0
+      },
+      "2-2": {
+        "items": 32,
+        "done": 26,
+        "notDone": 6,
+        "agree": 24,
+        "falseFail": 4,
+        "falsePass": 4,
+        "accuracy": 0.75,
+        "falseFailRate": 0.154,
+        "falsePassRate": 0.667
+      },
+      "2-3": {
+        "items": 32,
+        "done": 24,
+        "notDone": 8,
+        "agree": 21,
+        "falseFail": 8,
+        "falsePass": 3,
+        "accuracy": 0.656,
+        "falseFailRate": 0.333,
+        "falsePassRate": 0.375
+      },
+      "3-1": {
+        "items": 32,
+        "done": 28,
+        "notDone": 4,
+        "agree": 25,
+        "falseFail": 4,
+        "falsePass": 3,
+        "accuracy": 0.781,
+        "falseFailRate": 0.143,
+        "falsePassRate": 0.75
+      },
+      "3-2": {
+        "items": 40,
+        "done": 32,
+        "notDone": 8,
+        "agree": 34,
+        "falseFail": 4,
+        "falsePass": 2,
+        "accuracy": 0.85,
+        "falseFailRate": 0.125,
+        "falsePassRate": 0.25
+      },
+      "3-3": {
+        "items": 24,
+        "done": 20,
+        "notDone": 4,
+        "agree": 22,
+        "falseFail": 2,
+        "falsePass": 0,
+        "accuracy": 0.917,
+        "falseFailRate": 0.1,
+        "falsePassRate": 0
+      },
+      "4-1": {
+        "items": 40,
+        "done": 32,
+        "notDone": 8,
+        "agree": 32,
+        "falseFail": 0,
+        "falsePass": 8,
+        "accuracy": 0.8,
+        "falseFailRate": 0,
+        "falsePassRate": 1
+      },
+      "4-2": {
+        "items": 32,
+        "done": 24,
+        "notDone": 8,
+        "agree": 29,
+        "falseFail": 1,
+        "falsePass": 2,
+        "accuracy": 0.906,
+        "falseFailRate": 0.042,
+        "falsePassRate": 0.25
+      },
+      "4-3": {
+        "items": 32,
+        "done": 24,
+        "notDone": 8,
+        "agree": 30,
+        "falseFail": 0,
+        "falsePass": 2,
+        "accuracy": 0.938,
+        "falseFailRate": 0,
+        "falsePassRate": 0.25
+      }
+    },
+    "errors": [
+      {
+        "id": "ios/1-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "ios/1-2-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/1-3-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/2-2-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/2-3-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "ios/2-3-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "ios/2-3-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/3-2-correct",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "ios/3-2-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/4-1-flawed",
+        "item": 1,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/4-1-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/4-2-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/4-2-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "ios/4-3-flawed",
+        "item": 0,
+        "kind": "false pass"
+      },
+      {
+        "id": "android/1-2-correct",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/1-2-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/1-2-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/1-2-flawed",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/1-2-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "android/1-3-flawed",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-1-correct",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-1-correct",
+        "item": 1,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-1-flawed",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-2-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "android/2-3-correct",
+        "item": 1,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-3-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/2-3-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/3-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/3-1-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "android/3-2-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "android/4-1-flawed",
+        "item": 1,
+        "kind": "false pass"
+      },
+      {
+        "id": "android/4-1-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "android/4-2-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/1-1-flawed",
+        "item": 1,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/1-1-flawed",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/1-2-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/1-2-flawed",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/1-2-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/1-3-flawed",
+        "item": 0,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/1-3-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/2-1-correct",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/2-1-correct",
+        "item": 1,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/2-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/2-2-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/2-2-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/2-2-flawed",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/2-2-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/2-3-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/3-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/3-1-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/3-2-flawed",
+        "item": 4,
+        "kind": "false fail"
+      },
+      {
+        "id": "flutter/4-1-flawed",
+        "item": 1,
+        "kind": "false pass"
+      },
+      {
+        "id": "flutter/4-1-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/1-1-correct",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/1-1-flawed",
+        "item": 1,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/2-1-correct",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-1-correct",
+        "item": 1,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-2-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-2-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/2-3-correct",
+        "item": 1,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-3-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-3-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/2-3-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/3-1-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/3-1-flawed",
+        "item": 0,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/3-1-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/3-2-correct",
+        "item": 3,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/3-2-flawed",
+        "item": 2,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/3-3-correct",
+        "item": 1,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/3-3-correct",
+        "item": 2,
+        "kind": "false fail"
+      },
+      {
+        "id": "rn/4-1-flawed",
+        "item": 1,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/4-1-flawed",
+        "item": 3,
+        "kind": "false pass"
+      },
+      {
+        "id": "rn/4-3-flawed",
+        "item": 0,
+        "kind": "false pass"
+      }
+    ]
+  },
+  "ai": null
+}

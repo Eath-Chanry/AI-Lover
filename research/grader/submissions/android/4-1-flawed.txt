@@ -1,0 +1,35 @@
+# Spec: Ask-a-photo (AI feature)
+
+## Goal (one sentence)
+Let students take a photo of a page in their textbook and get a short summary of it.
+
+## User story
+As a student, I want to scan a page, so that I can revise faster before an exam.
+
+## Screens
+1. Home with a "Scan page" button and a list of old summaries
+2. Camera screen
+3. Result screen with the summary and "Copy" / "Report" buttons
+
+## Data and AI
+- On-device: some of the work
+- Cloud (through OUR server at /api/summarize): makes the summary
+- Sent to the server: whatever the AI needs to do a good job
+
+## Rules (must follow)
+- Tech: Kotlin + Jetpack Compose, Android 8 (API 26) or newer
+- No API keys in the app. Never.
+- Ask for consent before the first cloud request.
+- Show loading, success and error states.
+- Summaries are 5 sentences or less.
+
+## Done when
+- [ ] Tapping "Scan page" opens the camera
+- [ ] The summary is good and students like it
+- [ ] The app feels fast and modern
+- [ ] Tests for parsing and redaction pass (./gradlew test)
+
+## Out of scope (don't build yet)
+- Translating the summary
+- Quizzes and flashcards
+- Login

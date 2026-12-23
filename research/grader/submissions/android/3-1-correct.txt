@@ -1,0 +1,22 @@
+enum class Engine { ON_DEVICE, CLOUD }
+enum class TaskKind { READ_TEXT, TRANSLATE, CHAT, WRITE }
+
+data class AIRequest(
+    val kind: TaskKind,
+    val isOnline: Boolean,
+    val containsPrivateData: Boolean,
+    val userAllowsCloud: Boolean,
+)
+
+private val cloudFriendlyTasks = setOf(TaskKind.CHAT, TaskKind.WRITE)
+
+fun chooseEngine(request: AIRequest): Engine {
+    // Safety first: these two can never reach the cloud.
+    if (!request.isOnline || request.containsPrivateData) return Engine.ON_DEVICE
+
+    if (request.userAllowsCloud && request.kind in cloudFriendlyTasks) {
+        return Engine.CLOUD
+    }
+
+    return Engine.ON_DEVICE
+}

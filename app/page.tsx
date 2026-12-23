@@ -16,6 +16,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { SampleButton } from "@/components/sample-button";
 
 // Landing page (design board 1). Every claim here matches what the app really does today.
 
@@ -70,9 +71,10 @@ export default function Home() {
             <a href="#features" className="hover:text-accent">AI tutor</a>
             <Link href="/projects" className="hover:text-accent">Projects</Link>
             <Link href="/community" className="hover:text-accent">Community</Link>
+            <Link href="/about" className="hover:text-accent">About the project</Link>
           </nav>
           <div className="flex gap-2">
-            <Link href="/dashboard" className={btn2}>Sign in</Link>
+            <Link href="/dashboard" className={btn2}>Open the app</Link>
             <Link href="/onboarding" className={btn}>Start free</Link>
           </div>
         </div>
@@ -108,7 +110,8 @@ export default function Home() {
               <span className="text-sm text-muted">
                 We turn your idea into a step-by-step plan. Or{" "}
                 <Link href="/lessons/1-1" className="font-semibold text-accent hover:text-accent-hover">try a free lesson</Link>
-                {" "}— no sign-up.
+                {" "}or{" "}
+                <SampleButton className="font-semibold text-accent hover:text-accent-hover">look around with a sample learner</SampleButton>. No sign-up.
               </span>
             </form>
             <ul className="flex flex-wrap gap-5 text-sm text-muted">
@@ -270,6 +273,8 @@ export default function Home() {
           <div className="flex flex-wrap gap-8 border-t border-zinc-700 pt-6 text-sm text-zinc-400">
             <span>© 2026 AppMind Academy</span>
             <a href="#paths" className="hover:text-white">Paths</a>
+            <Link href="/about" className="hover:text-white">About the project</Link>
+            <a href="https://github.com/Eath-Chanry/AI-Lover" className="hover:text-white">Source code</a>
             <span>Khmer · English</span>
           </div>
         </div>

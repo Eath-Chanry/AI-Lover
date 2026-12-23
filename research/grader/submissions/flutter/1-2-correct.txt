@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+
+class PromptBox extends StatefulWidget {
+  const PromptBox({super.key});
+
+  @override
+  State<PromptBox> createState() => _PromptBoxState();
+}
+
+class _PromptBoxState extends State<PromptBox> {
+  final _controller = TextEditingController();
+  String _text = '';
+  String _lastSent = '';
+  static const _limit = 200;
+
+  bool get _tooLong => _text.length > _limit;
+  bool get _isBlank => _text.trim().isEmpty;
+  bool get _canSend => !_isBlank && !_tooLong;
+
+  void _submit() {
+    final message = _text.trim();
+    _controller.clear();
+    setState(() {
+      _lastSent = message;
+      _text = '';
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final counterColor = _tooLong ? Theme.of(context).colorScheme.error : Colors.grey;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _controller,
+          minLines: 1,
+          maxLines: 5,
+          decoration: const InputDecoration(labelText: 'Ask the AI…'),
+          onChanged: (v) => setState(() => _text = v),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('${_text.length} / $_limit', style: TextStyle(color: counterColor)),
+            FilledButton(
+              onPressed: _canSend ? _submit : null,
+              child: const Text('Send'),
+            ),
+          ],
+        ),
+        if (_lastSent.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text('You sent: $_lastSent'),
+        ],
+      ],
+    );
+  }
+}

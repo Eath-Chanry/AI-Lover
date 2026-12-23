@@ -1,0 +1,27 @@
+# pubspec.yaml
+name: note_snap
+description: "Take a photo of your notes and get a short summary you can study from."
+version: 1.0.0+1
+
+# android/app/build.gradle.kts
+android {
+    namespace = "com.sokhadev.notesnap"
+    defaultConfig {
+        applicationId = "com.sokhadev.notesnap"
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+}
+
+# ios/Runner.xcodeproj (Signing & Capabilities)
+PRODUCT_BUNDLE_IDENTIFIER = com.sokhadev.notesnap
+
+# ios/Runner/Info.plist
+<key>NSCameraUsageDescription</key>
+<string>Take a photo of your notes so NoteSnap can turn them into a short summary.</string>
+
+# android/app/src/main/AndroidManifest.xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

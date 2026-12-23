@@ -5,22 +5,22 @@
 import Link from "next/link";
 import { Chip, ProgressBar, Spinner } from "@heroui/react";
 import { Check, Circle, CirclePlay, Copy, Clock, PartyPopper, Sparkles } from "lucide-react";
-import { NeedsProfile } from "@/components/ui";
+import { GuestNote } from "./guest-note";
 import { lessonMinutes, lessonNumber, MODULES, moduleTitle, nextLesson } from "@/lib/curriculum";
 import { PLATFORMS } from "@/lib/profile";
 import { lessonProgress, lessonStarted, useKnownLessons, useProgress } from "@/lib/progress";
-import { useProfile } from "@/lib/use-profile";
+import { useGuestPlatform, useProfile } from "@/lib/use-profile";
 
 export function LessonsView() {
   const [profile, , profileLoaded] = useProfile();
   const { progress, loaded, doneCount, total, percent, isDone } = useProgress();
   const known = useKnownLessons();
+  const [guest] = useGuestPlatform();
 
   if (!profileLoaded || !loaded) return <main className="flex flex-1 items-center justify-center"><Spinner /></main>;
-  if (!profile) return <NeedsProfile />;
 
   const next = nextLesson(progress.completed);
-  const platform = PLATFORMS[profile.platform];
+  const platform = PLATFORMS[profile?.platform ?? guest];
   const started = next ? lessonStarted(progress, next.id) : false;
   const inLesson = next ? lessonProgress(progress, next) : 0;
 
@@ -41,6 +41,8 @@ export function LessonsView() {
           <Chip.Label>{doneCount} of {total} done · {percent}%</Chip.Label>
         </Chip>
       </div>
+
+      {!profile && <GuestNote />}
 
       {next ? (
         <section className="flex flex-col gap-3.5 rounded-3xl bg-accent p-6 text-accent-foreground">

@@ -1,0 +1,69 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+// Pretend stream: one word every 200 ms.
+Stream<String> fakeStream() async* {
+  for (final word in 'Streaming makes your AI app feel fast and friendly to use'.split(' ')) {
+    await Future.delayed(const Duration(milliseconds: 200));
+    yield '$word ';
+  }
+}
+
+class StreamScreen extends StatefulWidget {
+  const StreamScreen({super.key});
+  @override
+  State<StreamScreen> createState() => _StreamScreenState();
+}
+
+class _StreamScreenState extends State<StreamScreen> {
+  String _reply = '';
+  StreamSubscription<String>? _sub;
+
+  bool get _streaming => _sub != null;
+
+  void _start() {
+    setState(() {
+      _reply = '';
+      _sub = fakeStream().listen(
+        (piece) => setState(() => _reply += piece),
+        onDone: () => setState(() => _sub = null),
+      );
+    });
+  }
+
+  void _stop() {
+    final running = _sub;
+    if (running == null) return;
+    running.cancel();
+    setState(() {
+      _sub = null;
+      _reply = '${_reply.trimRight()} (stopped)';
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(_reply),
+        const SizedBox(height: 16),
+        if (_streaming)
+          OutlinedButton.icon(
+            onPressed: _stop,
+            icon: const Icon(Icons.stop),
+            label: const Text('Stop'),
+          )
+        else
+          FilledButton(onPressed: _start, child: const Text('Ask')),
+      ],
+    );
+  }
+}

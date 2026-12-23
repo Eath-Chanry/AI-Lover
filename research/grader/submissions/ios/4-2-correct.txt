@@ -1,0 +1,10 @@
+<!-- Info.plist: iOS shows these messages when your app asks for access -->
+<key>NSCameraUsageDescription</key>
+<string>Take a photo of your notes and get a short summary you can study from.</string>
+
+<!--
+  In Xcode > PageBuddy target > General:
+  Bundle Identifier: com.dararith.pagebuddy
+  Version: 1.0.0
+  Build: 1   (next upload will be 2)
+-->

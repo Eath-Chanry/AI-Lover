@@ -1,0 +1,75 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+const aiKey = 'sk-demo-NOT-A-REAL-KEY-0000';
+
+// Pretend server call: waits 1 second, fails sometimes.
+Future<String> askAI(String prompt, String key) async {
+  await Future.delayed(const Duration(seconds: 1));
+  if (Random().nextBool()) throw Exception('timeout');
+  return 'Here is an answer to: $prompt';
+}
+
+class AskScreen extends StatefulWidget {
+  const AskScreen({super.key});
+  @override
+  State<AskScreen> createState() => _AskScreenState();
+}
+
+class _AskScreenState extends State<AskScreen> {
+  final _controller = TextEditingController();
+  String _reply = '';
+  String _error = '';
+  bool _loading = false;
+
+  Future<void> _ask() async {
+    setState(() {
+      _loading = true;
+      _reply = '';
+      _error = '';
+    });
+    try {
+      final r = await askAI(_controller.text, aiKey);
+      if (mounted) setState(() => _reply = r);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = 'Something went wrong. Please try again.');
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _controller.clear();
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextField(
+          controller: _controller,
+          decoration: const InputDecoration(labelText: 'Your question'),
+          onChanged: (_) => setState(() {}),
+        ),
+        FilledButton(
+          onPressed: _loading || _controller.text.trim().isEmpty ? null : _ask,
+          child: const Text('Ask'),
+        ),
+        if (_loading) const CircularProgressIndicator(),
+        if (_reply.isNotEmpty) Text(_reply),
+        if (_error.isNotEmpty)
+          Text(_error, style: const TextStyle(color: Colors.red)),
+      ],
+    );
+  }
+}

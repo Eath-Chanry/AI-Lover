@@ -1,0 +1,29 @@
+# MenuMate
+
+MenuMate helps travellers with food allergies read a foreign menu: take a photo and see which dishes are safe to order.
+
+## Demo
+- 60-second screen recording: [docs/demo.mp4](docs/demo.mp4)
+
+| Scan | Results | Consent |
+| --- | --- | --- |
+| ![Scan screen](docs/scan.png) | ![Results screen](docs/results.png) | ![Consent sheet](docs/consent.png) |
+
+## The AI feature
+- What it does: translates each dish and marks it "looks safe", "ask the waiter" or "avoid" for your allergies
+- Runs: both. Reading the text from the photo happens on the phone (ML Kit). Translating and checking dishes happens in the cloud, through my own server.
+- Data sent: the menu text and the allergies you picked. The photo, your name and your location are never sent.
+- Safety: a consent screen before the first request, phone numbers and emails are removed first, and every result has a Report button. The app always says to double-check with the restaurant.
+
+## Built with
+- Kotlin + Jetpack Compose, Android 8 (API 26) or newer
+- ML Kit Text Recognition, Ktor client, kotlinx.serialization, DataStore
+
+## How I tested it
+- Unit tests: 18 tests for parsing, redaction and retry rules, all passing (run with ./gradlew test)
+- Eval set: 40 real menu lines in 5 languages, 37 correct, pass rate 92.5%
+- The 3 misses were all handwritten menus, so the app now shows "ask the waiter" when the text is unclear
+
+## What I learned / what's next
+- Short prompts with one example worked better than long ones
+- Next: save favourite restaurants, and work fully offline

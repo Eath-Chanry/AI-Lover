@@ -1,0 +1,25 @@
+# StudyBuddy
+
+This is my capstone project, made with Kotlin, Jetpack Compose and a cloud AI model.
+
+## Demo
+- Video (60 seconds): docs/studybuddy-demo.mp4
+- Screenshots: docs/home.png, docs/quiz.png, docs/result.png
+
+## The AI feature
+- What it does: makes 5 quiz questions from a page of notes
+- Runs: cloud, through my server at /api/quiz
+- Data sent: only the text of the notes page. Names, emails and photos are never sent.
+- Safety: consent screen the first time, redaction of emails and phone numbers, report button on every question
+
+## Built with
+- Kotlin + Jetpack Compose, Android 8 (API 26) or newer
+- Retrofit, Room, Navigation Compose
+
+## How I tested it
+- Unit tests: 9 tests for the JSON parser and redact() (run with ./gradlew test)
+- Eval set: I tried a few different notes and the questions looked good most of the time
+
+## What I learned / what's next
+- Streaming makes the app feel much faster
+- Next I want to add spaced repetition

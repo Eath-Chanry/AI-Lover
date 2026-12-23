@@ -318,7 +318,7 @@ export function OnboardingFlow({ idea }: { idea: string }) {
         <span className="text-center text-[13px] text-muted">
           Already learning?{" "}
           <Link href="/dashboard" className="text-accent">
-            Sign in
+            Open the app
           </Link>
         </span>
       </div>

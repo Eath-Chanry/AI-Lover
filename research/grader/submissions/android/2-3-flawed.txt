@@ -1,0 +1,25 @@
+sealed class AIError {
+    data object TimedOut : AIError()
+    data class Server(val status: Int) : AIError()
+    data object BadOutput : AIError()
+}
+
+/** Returns a short, friendly message for each error. */
+fun friendlyMessage(error: AIError): String = when (error) {
+    AIError.TimedOut -> "That took too long. Please try again."
+    is AIError.Server -> when {
+        error.status >= 400 -> "Something went wrong on our side. Please try again later."
+        error.status == 429 -> "We are very busy right now. Please wait a minute and try again."
+        else -> "Something went wrong. Please try again."
+    }
+    AIError.BadOutput -> "We couldn't read the answer. Please try asking again."
+}
+
+/** Returns true when trying again can help. */
+fun shouldRetry(error: AIError): Boolean {
+    return when (error) {
+        AIError.TimedOut -> true
+        AIError.BadOutput -> true
+        is AIError.Server -> error.status == 429 || (error.status >= 500 && error.status <= 599)
+    }
+}

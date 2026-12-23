@@ -1,0 +1,52 @@
+import SwiftUI
+
+struct LessonItem: Identifiable, Hashable {
+    let id: Int
+    let title: String
+    let minutes: Int
+    var done: Bool
+}
+
+let lessons = [
+    LessonItem(id: 1, title: "Your first screen", minutes: 15, done: true),
+    LessonItem(id: 2, title: "State and input", minutes: 20, done: false),
+    LessonItem(id: 3, title: "Lists and navigation", minutes: 20, done: false),
+]
+
+struct LessonListView: View {
+    var body: some View {
+        NavigationStack {
+            List(lessons) { lesson in
+                NavigationLink(value: lesson.id) {
+                    HStack {
+                        Text(lesson.title)
+                        Spacer()
+                        Text("\(lesson.minutes) min")
+                            .foregroundStyle(.secondary)
+                        if lesson.done {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Lessons")
+            .navigationDestination(for: LessonItem.self) { lesson in
+                LessonDetailView(lesson: lesson)
+            }
+        }
+    }
+}
+
+struct LessonDetailView: View {
+    let lesson: LessonItem
+    var body: some View {
+        VStack(spacing: 12) {
+            Text(lesson.title)
+                .font(.largeTitle)
+            Text("\(lesson.minutes) min")
+            Button("Start") { }
+                .buttonStyle(.borderedProminent)
+        }
+        .padding()
+    }
+}

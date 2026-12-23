@@ -1,0 +1,33 @@
+enum AIError: Error {
+    case timedOut
+    case server(status: Int)
+    case badOutput
+}
+
+func friendlyMessage(for error: AIError) -> String {
+    switch error {
+    case .timedOut:
+        return "The answer is taking too long. Please try again."
+    case .server(let status):
+        if status == 429 {
+            return "Lots of questions right now. Please wait a minute and try again."
+        } else if status >= 500 && status <= 599 {
+            return "Our AI is having a problem. Please try again later."
+        } else {
+            return "Sorry, something went wrong with your question."
+        }
+    case .badOutput:
+        return "JSON parsing failed: invalid model output."
+    }
+}
+
+func shouldRetry(_ error: AIError) -> Bool {
+    switch error {
+    case .timedOut:
+        return true
+    case .server(let status):
+        return status == 429 || (status > 500 && status < 600)
+    case .badOutput:
+        return false
+    }
+}

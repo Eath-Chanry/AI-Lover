@@ -1,0 +1,37 @@
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class ParseTasksTest {
+    @Test
+    fun parsesGoodJson() {
+        val list = parseTasks("""{"tasks":[{"title":"Read lesson","minutes":15}]}""")
+        assertEquals(1, list?.tasks?.size)
+        assertEquals(15, list?.tasks?.first()?.minutes)
+    }
+
+    @Test
+    fun rejectsBrokenJson() {
+        val list = parseTasks("not json")
+        assertNull(list)
+    }
+
+    @Test
+    fun rejectsEmptyList() {
+        val list = parseTasks("""{"tasks":[]}""")
+        assertNull(list)
+    }
+
+    @Test
+    fun rejectsZeroMinutes() {
+        val list = parseTasks("""{"tasks":[{"title":"Read lesson","minutes":0}]}""")
+        assertEquals(0, list?.tasks?.first()?.minutes)
+    }
+
+    @Test
+    fun ignoresExtraFields() {
+        val list = parseTasks("""{"tasks":[{"title":"Read lesson","minutes":15,"note":"hi"}]}""")
+        assertEquals(1, list?.tasks?.size)
+        assertEquals("Read lesson", list?.tasks?.first()?.title)
+    }
+}

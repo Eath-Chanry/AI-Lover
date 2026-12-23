@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+
+class LessonItem {
+  const LessonItem(this.id, this.title, this.minutes, {this.done = false});
+  final int id;
+  final String title;
+  final int minutes;
+  final bool done;
+}
+
+const lessons = [
+  LessonItem(1, 'Your first screen', 15, done: true),
+  LessonItem(2, 'State and input', 20),
+  LessonItem(3, 'Lists and navigation', 20),
+];
+
+class LessonListScreen extends StatelessWidget {
+  const LessonListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lessons')),
+      body: ListView.builder(
+        itemCount: lessons.length - 1,
+        itemBuilder: (context, index) {
+          final lesson = lessons[index];
+          return ListTile(
+            key: ValueKey(lesson.id),
+            title: Text(lesson.title),
+            subtitle: Text('${lesson.minutes} min'),
+            trailing: lesson.done ? const Icon(Icons.check) : null,
+            onTap: () {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => LessonDetailScreen(lesson: lesson),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class LessonDetailScreen extends StatelessWidget {
+  const LessonDetailScreen({super.key, required this.lesson});
+  final LessonItem lesson;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(lesson.title)),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(lesson.title, style: Theme.of(context).textTheme.headlineSmall),
+            Text('${lesson.minutes} min'),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () {},
+              child: const Text('Start'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

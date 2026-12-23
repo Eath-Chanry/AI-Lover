@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import { ActivityIndicator, Button, Text, TextInput, View } from 'react-native';
+
+const API_KEY = 'sk-demo-NOT-A-REAL-KEY-0000';
+
+async function askAI(prompt: string): Promise<string> {
+  const res = await fetch('https://api.example.com/v1/ask', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${API_KEY}`,
+    },
+    body: JSON.stringify({ prompt }),
+  });
+  if (!res.ok) throw new Error('request failed');
+  const data = await res.json();
+  return data.reply;
+}
+
+export function AskScreen() {
+  const [question, setQuestion] = useState('');
+  const [reply, setReply] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  async function ask() {
+    setLoading(true);
+    setReply('');
+    setError('');
+    try {
+      const answer = await askAI(question);
+      setReply(answer);
+    } catch (e) {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+      setQuestion('');
+    }
+  }
+
+  return (
+    <View style={{ padding: 16, gap: 12 }}>
+      <TextInput
+        value={question}
+        onChangeText={setQuestion}
+        placeholder="Your question"
+        accessibilityLabel="Your question"
+      />
+      <Button title="Ask" onPress={ask} disabled={loading || !question.trim()} />
+      {loading ? <ActivityIndicator /> : null}
+      {reply ? <Text>{reply}</Text> : null}
+      {error ? <Text style={{ color: 'red' }}>{error}</Text> : null}
+    </View>
+  );
+}

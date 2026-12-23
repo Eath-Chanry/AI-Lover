@@ -1,0 +1,18 @@
+// app/build.gradle.kts
+android {
+    defaultConfig {
+        applicationId = "io.github.lotuslabs.snapnotes"
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+}
+
+// app/src/main/AndroidManifest.xml
+// INTERNET: send the note text to our server for the AI summary
+<uses-permission android:name="android.permission.INTERNET" />
+// CAMERA: scan a paper note
+<uses-permission android:name="android.permission.CAMERA" />
+
+// app/src/main/res/values/strings.xml
+// Shown right after the user taps "Scan", just before the system permission dialog.
+<string name="camera_reason">Take a photo of your paper notes and get a short summary in seconds. We only use the camera when you tap Scan.</string>

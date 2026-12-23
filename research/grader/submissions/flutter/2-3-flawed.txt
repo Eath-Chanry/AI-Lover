@@ -1,0 +1,35 @@
+sealed class AIError {}
+
+class TimedOut extends AIError {}
+
+class ServerError extends AIError {
+  ServerError(this.status);
+  final int status;
+}
+
+class BadOutput extends AIError {}
+
+String friendlyMessage(AIError error) {
+  if (error is TimedOut) {
+    return 'This is taking too long. Please try again.';
+  }
+  if (error is ServerError) {
+    if (error.status == 429) {
+      return 'Too many questions at once. Please wait a minute.';
+    }
+    if (error.status >= 500 && error.status <= 599) {
+      return 'Our service is down for a moment. Please try again later.';
+    }
+    return 'We could not do that. Please change your question.';
+  }
+  return 'Failed to parse JSON from model response.';
+}
+
+bool shouldRetry(AIError error) {
+  if (error is TimedOut) return true;
+  if (error is ServerError) {
+    final code = error.status;
+    return code == 429 || (code > 500 && code < 600);
+  }
+  return false;
+}

@@ -1,0 +1,31 @@
+enum AIError: Error {
+    case timedOut
+    case server(status: Int)
+    case badOutput
+}
+
+/// Text we can show to the user for each kind of problem.
+func friendlyMessage(for error: AIError) -> String {
+    switch error {
+    case .timedOut:
+        return "This is taking longer than usual. Please try again."
+    case .server(status: 429):
+        return "Lots of people are asking right now. Please try again in a minute."
+    case .server(status: 500...599):
+        return "Our AI is having a little trouble. Please try again soon."
+    case .server:
+        return "Sorry, we couldn't answer that. Try asking in a different way."
+    case .badOutput:
+        return "We got a confusing answer. Please ask your question again."
+    }
+}
+
+/// Only problems that can go away by themselves are worth another try.
+func shouldRetry(_ error: AIError) -> Bool {
+    switch error {
+    case .timedOut, .server(status: 429), .server(status: 500...599):
+        return true
+    case .server, .badOutput:
+        return false
+    }
+}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { buttonVariants } from "@heroui/react";
+import { SampleButton } from "./sample-button";
 
 export function Page({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
@@ -86,6 +87,9 @@ export function NeedsProfile() {
         <h1 className="text-2xl font-bold">Let&apos;s make your plan first</h1>
         <p className="text-muted">Answer 3 quick questions and we&apos;ll build a learning plan just for you.</p>
         <Link href="/onboarding" className={buttonVariants({ size: "lg" })}>Start now</Link>
+        <SampleButton className="min-h-9 text-sm font-semibold text-accent hover:underline">
+          Just looking? Open it with a sample learner
+        </SampleButton>
       </div>
     </main>
   );

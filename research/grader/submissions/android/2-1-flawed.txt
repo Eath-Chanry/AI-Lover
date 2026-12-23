@@ -1,0 +1,50 @@
+private const val API_KEY = "sk-demo-NOT-A-REAL-KEY-0000"
+
+// Pretend server call: waits 1 second, fails sometimes.
+suspend fun askAI(prompt: String): String {
+    delay(1000)
+    if (Random.nextBoolean()) throw IOException("timeout")
+    return "Here is an answer to: $prompt"
+}
+
+@Composable
+fun AskScreen() {
+    var question by rememberSaveable { mutableStateOf("") }
+    var reply by remember { mutableStateOf("") }
+    var errorText by remember { mutableStateOf("") }
+    var isLoading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(value = question, onValueChange = { question = it }, label = { Text("Your question") })
+        Button(
+            onClick = {
+                scope.launch {
+                    val prompt = question
+                    isLoading = true
+                    question = ""
+                    reply = ""
+                    errorText = ""
+                    try {
+                        reply = askAI(prompt)
+                    } catch (e: IOException) {
+                        errorText = "Something went wrong. Please try again."
+                    } finally {
+                        isLoading = false
+                    }
+                }
+            },
+            enabled = !isLoading && question.isNotBlank()
+        ) { Text("Ask") }
+
+        if (isLoading) {
+            CircularProgressIndicator()
+        }
+        if (reply.isNotEmpty()) {
+            Text(reply)
+        }
+        if (errorText.isNotEmpty()) {
+            Text(errorText, color = MaterialTheme.colorScheme.error)
+        }
+    }
+}

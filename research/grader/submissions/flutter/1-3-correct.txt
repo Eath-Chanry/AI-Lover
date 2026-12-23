@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+
+class LessonItem {
+  const LessonItem(this.id, this.title, this.minutes, {this.done = false});
+  final int id;
+  final String title;
+  final int minutes;
+  final bool done;
+}
+
+const lessons = [
+  LessonItem(1, 'Your first screen', 15, done: true),
+  LessonItem(2, 'State and input', 20),
+  LessonItem(3, 'Lists and navigation', 20),
+];
+
+class LessonListScreen extends StatelessWidget {
+  const LessonListScreen({super.key});
+
+  void _open(BuildContext context, LessonItem item) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => LessonDetailScreen(lesson: item)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lessons')),
+      body: ListView(
+        children: [
+          for (final item in lessons)
+            ListTile(
+              key: ValueKey(item.id),
+              title: Text(item.title),
+              subtitle: Text('${item.minutes} min'),
+              trailing: item.done
+                  ? const Icon(Icons.check_circle, color: Colors.green, semanticLabel: 'Done')
+                  : null,
+              onTap: () => _open(context, item),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class LessonDetailScreen extends StatelessWidget {
+  const LessonDetailScreen({super.key, required this.lesson});
+  final LessonItem lesson;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(lesson.title, style: text.headlineMedium),
+            const SizedBox(height: 8),
+            Text('${lesson.minutes} minutes', style: text.bodyLarge),
+            const Spacer(),
+            FilledButton(onPressed: () {}, child: const Text('Start')),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,39 @@
+# Spec: Recipe from my fridge (AI feature)
+
+## Goal (one sentence)
+Let users type the food they have at home and get one simple recipe they can cook tonight.
+
+## User story
+As a student who cooks alone, I want to turn my leftover food into a recipe, so that I waste less and spend less.
+
+## Screens
+1. Home: a text field "What do you have?", a counter "0 / 300" and a "Find a recipe" button.
+2. Consent sheet: opens the first time the user taps "Find a recipe", with "Allow" and "Not now".
+3. Result: recipe title, ingredients, steps, and the buttons "Copy" and "Report".
+
+## Data and AI
+- On-device: redact() removes phone numbers and email addresses from the typed text.
+- Cloud (through OUR server at /api/recipe): our server asks the AI provider to write the recipe.
+- Sent to the server: only the ingredient text after redact(), at most 300 characters. No name, no location, no photos, no device id.
+- The server passes the same text to the AI provider and does not store it.
+
+## Rules (must follow)
+- Tech: React Native with Expo + TypeScript, Android and iOS
+- No API keys in the app. The key lives only on our server.
+- Ask for consent before the first cloud request. If the user picks "Not now", send nothing and show "AI is off. Turn it on in Settings."
+- Show loading, success and error states.
+- Always show "Check for allergies before you cook" under the recipe.
+
+## Done when
+- [ ] Typing "eggs, rice, onion" and tapping "Find a recipe" shows a recipe with a title and numbered steps
+- [ ] The button is disabled when the field is empty or longer than 300 characters
+- [ ] In airplane mode, tapping the button shows "Something went wrong. Please try again." and the typed text is still there
+- [ ] After tapping "Not now" and reopening the app, the consent sheet does not come back
+- [ ] Tapping "Copy" and pasting in Notes gives the full recipe
+- [ ] Tests for parsing and redaction pass (npx jest)
+
+## Out of scope (don't build yet)
+- Accounts and login
+- Saving favourite recipes
+- Photos of the fridge
+- Shopping lists

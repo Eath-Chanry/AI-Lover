@@ -1,0 +1,28 @@
+import { parseTasks } from './parseTasks';
+
+test('parses good JSON', () => {
+  const list = parseTasks('{"tasks":[{"title":"Read lesson","minutes":15}]}');
+  expect(list?.tasks).toHaveLength(1);
+  expect(list?.tasks[0].minutes).toBe(15);
+});
+
+test('rejects broken JSON', () => {
+  const list = parseTasks('hello this is not json');
+  expect(list).toBeNull();
+});
+
+test('handles empty list', () => {
+  const list = parseTasks('{"tasks":[]}');
+  expect(list?.tasks).toEqual([]);
+});
+
+test('rejects zero minutes', () => {
+  const list = parseTasks('{"tasks":[{"title":"Read lesson","minutes":0}]}');
+  expect(list).toBeNull();
+});
+
+test('ignores extra fields', () => {
+  const list = parseTasks('{"tasks":[{"title":"Read lesson","minutes":15,"note":"hi"}]}');
+  expect(list?.tasks).toHaveLength(1);
+  expect(list?.tasks[0].title).toBe('Read lesson');
+});

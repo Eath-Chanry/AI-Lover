@@ -1,0 +1,32 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:my_app/parse_tasks.dart';
+
+void main() {
+  test('parses good JSON', () {
+    final tasks = parseTasks('{"tasks":[{"title":"Read lesson","minutes":15}]}');
+    expect(tasks, hasLength(1));
+    expect(tasks!.first.minutes, 15);
+  });
+
+  test('rejects broken JSON', () {
+    expect(parseTasks('not json'), isNull);
+  });
+
+  test('rejects empty list', () {
+    expect(parseTasks('{"tasks":[]}'), isNull);
+  });
+
+  test('rejects zero minutes', () {
+    expect(parseTasks('{"tasks":[{"title":"Read lesson","minutes":0}]}'), isNull);
+  });
+
+  test('ignores extra fields', () {
+    final tasks = parseTasks('{"tasks":[{"title":"Write notes","minutes":20}]}');
+    expect(tasks, hasLength(1));
+    expect(tasks!.first.title, 'Write notes');
+    expect(tasks.first.minutes, 20);
+  });
+}
+
+// I ran them in Android Studio, output:
+// 00:01 +5: All tests passed!

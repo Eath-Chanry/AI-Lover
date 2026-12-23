@@ -1,0 +1,42 @@
+data class LessonItem(val id: Int, val title: String, val minutes: Int, val done: Boolean)
+
+val lessons = listOf(
+    LessonItem(1, "Your first screen", 15, done = true),
+    LessonItem(2, "State and input", 20, done = false),
+    LessonItem(3, "Lists and navigation", 20, done = false),
+)
+
+@Composable
+fun LessonApp() {
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = "lessons") {
+        composable("lessons") {
+            LazyColumn {
+                itemsIndexed(lessons, key = { index, _ -> index }) { _, item ->
+                    ListItem(
+                        headlineContent = { Text(item.title) },
+                        supportingContent = { Text("${item.minutes} min") },
+                        trailingContent = {
+                            if (item.done) {
+                                Icon(Icons.Filled.Check, contentDescription = "Completed")
+                            }
+                        },
+                        modifier = Modifier.clickable {
+                            nav.navigate("lesson/${item.id}")
+                        }
+                    )
+                }
+            }
+        }
+        composable("lesson/{id}") { entry ->
+            val id = entry.arguments?.getString("id")?.toInt()
+            val lesson = lessons.find { it.id == id }
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(lesson?.title ?: "Not found", style = MaterialTheme.typography.headlineSmall)
+                Text("${lesson?.minutes ?: 0} min")
+                Button(onClick = { }) { Text("Start") }
+                TextButton(onClick = { nav.popBackStack() }) { Text("Back to list") }
+            }
+        }
+    }
+}

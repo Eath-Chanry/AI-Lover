@@ -1,0 +1,28 @@
+sealed class AIError {}
+
+class TimedOut extends AIError {}
+
+class ServerError extends AIError {
+  ServerError(this.status);
+  final int status;
+}
+
+class BadOutput extends AIError {}
+
+/// A short, friendly message for each error.
+String friendlyMessage(AIError error) => switch (error) {
+      TimedOut() => 'That took too long. Check your internet and try again.',
+      ServerError(status: 429) =>
+        'Lots of people are asking right now. Please try again in a minute.',
+      ServerError(status: >= 500 && <= 599) =>
+        'We are having a problem on our side. Please try again soon.',
+      ServerError() => "We couldn't answer that one. Try asking it another way.",
+      BadOutput() => 'The answer came back mixed up. Please ask again.',
+    };
+
+/// Only errors that may go away by themselves are worth another try.
+bool shouldRetry(AIError error) => switch (error) {
+      TimedOut() => true,
+      ServerError(status: 429 || (>= 500 && <= 599)) => true,
+      ServerError() || BadOutput() => false,
+    };

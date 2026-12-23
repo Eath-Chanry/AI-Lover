@@ -88,7 +88,7 @@ export function ChallengeView() {
       }
       lines.push({
         kind: "info",
-        text: data.demo ? "Demo check: simple rules read your code (add an AI key for Claude). Nothing was compiled or run." : "Claude read your code. Nothing was compiled or run.",
+        text: data.demo ? "Quick check: simple rules looked for patterns in your code. They can be wrong, so if you are sure an item is done, tick it yourself. Nothing was compiled or run." : "Claude read your code. Nothing was compiled or run.",
       });
       setConsoleLines(lines);
     } catch {

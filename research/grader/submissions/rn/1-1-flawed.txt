@@ -1,0 +1,42 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+export default function WelcomeScreen() {
+  return (
+    <View style={styles.container}>
+      <View>
+        <Text style={styles.title}>AppMind</Text>
+        <Text style={styles.subtitle}>Learn mobile + AI</Text>
+        <Pressable style={styles.button} accessibilityRole="button" onPress={() => {}}>
+          <Text style={styles.buttonText}>Get started</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 24,
+    gap: 12,
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 34,
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#777',
+  },
+  button: {
+    backgroundColor: '#2563eb',
+    padding: 16,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 16,
+  },
+});
