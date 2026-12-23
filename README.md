@@ -1,5 +1,7 @@
 # AppMind Academy
 
+**Live demo: [ailover-eta.vercel.app](https://ailover-eta.vercel.app)** (AI features run in demo mode with sample answers)
+
 Learn mobile development for the AI era. AppMind teaches iOS (Swift), Android (Kotlin), Flutter (Dart) and React Native (TypeScript) the way teams build now: tell AI agents what to build, review every change, and test the AI features you ship.
 
 Built with **Next.js 16**, **React 19**, **HeroUI v3** (Tailwind CSS v4) and **lucide-react** icons. AI features use **Claude** (Anthropic API) and also work without a key in demo mode.
