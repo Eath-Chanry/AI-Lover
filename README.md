@@ -44,7 +44,7 @@ Your key stays on the server. It is never sent to the browser, and `.env.local` 
 
 | Page | Path | What it does |
 |---|---|---|
-| Landing page | `/` | "What app would you love to build?" box, paths, pricing |
+| Landing page | `/` | "What app would you love to build?" box, learning paths, how it works |
 | Onboarding | `/onboarding` | 4 quick steps (goal, platform, AI level, weekly time) and an optional skill check |
 | Home | `/dashboard` | Next lesson, today's plan, streak, XP, minutes learned, skill levels, AI coach |
 | My plan | `/plan` | Week-by-week roadmap, pace, re-plan, finish date, certificate progress |

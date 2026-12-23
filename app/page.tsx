@@ -51,12 +51,6 @@ const steps = [
   { t: "Ship and get hired", d: "Publish projects, earn certificates and practise interviews." },
 ];
 
-const plans = [
-  { name: "Free", price: "$0", pop: false, items: ["First module of every path", "20 AI tutor messages a day", "Weekly challenges and community", "Web and mobile app"], cta: "Start free" },
-  { name: "Pro", price: "[YOUR PRICE] / mo", pop: true, items: ["All paths and projects", "Unlimited AI tutor and code review", "AI feature lab and certificates", "AI mock interviews"], cta: "Go Pro" },
-  { name: "Team / School", price: "[YOUR PRICE] / seat", pop: false, items: ["Everything in Pro", "Class dashboards and progress reports", "Custom tracks and assignments", "SSO and admin controls"], cta: "Talk to us" },
-];
-
 const wrap = "mx-auto w-full max-w-[1200px] px-6";
 const btn =
   "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[15px] font-medium text-accent-foreground hover:bg-accent-hover";
@@ -76,7 +70,6 @@ export default function Home() {
             <a href="#features" className="hover:text-accent">AI tutor</a>
             <Link href="/projects" className="hover:text-accent">Projects</Link>
             <Link href="/community" className="hover:text-accent">Community</Link>
-            <a href="#pricing" className="hover:text-accent">Pricing</a>
           </nav>
           <div className="flex gap-2">
             <Link href="/dashboard" className={btn2}>Sign in</Link>
@@ -266,28 +259,6 @@ export default function Home() {
             </ol>
           </div>
         </section>
-
-        <section id="pricing" className={`${wrap} flex scroll-mt-4 flex-col gap-10 py-[88px]`}>
-          <h2 className={`${h2} text-center`}>Simple plans</h2>
-          <div className="flex flex-wrap gap-5">
-            {plans.map((pl) => (
-              <div
-                key={pl.name}
-                className={`flex flex-[1_1_300px] flex-col gap-4 rounded-3xl bg-surface p-7 ${pl.pop ? "ring-2 ring-accent" : "shadow-[var(--shadow-sm)]"}`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-xl font-semibold">{pl.name}</h3>
-                  {pl.pop && <Chip size="sm" color="accent" variant="primary">Most popular</Chip>}
-                </div>
-                <div className="text-[32px] font-bold">{pl.price}</div>
-                <ul className="list-disc pl-[18px] text-sm leading-[1.9] text-muted">
-                  {pl.items.map((i) => <li key={i}>{i}</li>)}
-                </ul>
-                <Link href="/onboarding" className={`${btn} mt-auto`}>{pl.cta}</Link>
-              </div>
-            ))}
-          </div>
-        </section>
       </main>
 
       <footer className="bg-zinc-900 pb-10 pt-16 text-zinc-200">
@@ -299,7 +270,6 @@ export default function Home() {
           <div className="flex flex-wrap gap-8 border-t border-zinc-700 pt-6 text-sm text-zinc-400">
             <span>© 2026 AppMind Academy</span>
             <a href="#paths" className="hover:text-white">Paths</a>
-            <a href="#pricing" className="hover:text-white">For teams</a>
             <span>Khmer · English</span>
           </div>
         </div>
